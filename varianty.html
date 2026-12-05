@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLARIX – varianty grafik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f6f6f6;color:#0d0d0d;font-family:Inter,system-ui,sans-serif;padding:48px 48px 160px}
+  .mono{font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#777}
+  h1{font-size:clamp(40px,6vw,88px);font-weight:500;letter-spacing:-.05em;line-height:.95;margin:16px 0 20px}
+  .lead{max-width:640px;font-size:18px;line-height:1.45;color:#444}
+  section{margin-top:96px}
+  section h2{font-size:clamp(28px,3vw,44px);font-weight:500;letter-spacing:-.04em;margin:10px 0 8px}
+  section p.sub{color:#555;max-width:640px;line-height:1.45;margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .v{background:#fff;border-radius:28px;padding:10px;cursor:pointer;border:2px solid transparent;transition:border-color .25s,transform .25s}
+  .v:hover{transform:translateY(-3px)}
+  .v.on{border-color:#2f6bff}
+  .v__stage{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#0d0d0d}
+  .v__stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .v__stage.light{background:#eef0f4}
+  .v__meta{display:flex;align-items:flex-start;gap:12px;padding:14px 8px 6px}
+  .v__id{flex:none;width:40px;height:40px;border-radius:50%;background:#0d0d0d;color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+  .v.on .v__id{background:linear-gradient(135deg,#2f6bff,#69b7ff)}
+  .v__name{font-weight:600;font-size:16px;letter-spacing:-.02em}
+  .v__desc{font-size:13.5px;color:#666;line-height:1.4;margin-top:3px}
+  .tag{position:absolute;left:14px;top:14px;z-index:2;font-family:'Roboto Mono',monospace;font-size:11px;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);padding:6px 10px;border-radius:99px}
+  .tag.cur{background:#2f6bff}
+  .bar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0d0d0d;color:#fff;border-radius:99px;padding:10px 10px 10px 26px;display:flex;align-items:center;gap:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);z-index:10;max-width:calc(100% - 32px)}
+  .bar b{font-family:'Roboto Mono',monospace;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar button{border:0;border-radius:99px;background:#fff;color:#0d0d0d;font:600 14px Inter,sans-serif;padding:12px 20px;cursor:pointer;white-space:nowrap}
+  @media (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){body{padding:24px 16px 140px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="mono">CLARIX — Studio / výběr grafik</div>
+  <h1>Vyber si varianty</h1>
+  <p class="lead">Ke každé části webu jsou 4 živé varianty. Varianta A je to, co je na webu teď. Klikni na tu, která se ti líbí, a dole se poskládá tvoje volba. Tu mi pak pošli.</p>
+
+  <section data-group="H">
+    <div class="mono">01 — Hero</div>
+    <h2>Animace v hlavní kartě</h2>
+    <p class="sub">Velká karta hned nahoře. Hýbe se sama a jemně reaguje na myš.</p>
+    <div class="grid" id="gH"></div>
+  </section>
+
+  <section data-group="P">
+    <div class="mono">02 — Pozadí karet</div>
+    <h2>Karta s citátem, „we know how“ a Naše DNA</h2>
+    <p class="sub">Menší barevná pozadí dál na stránce. Zvolený styl použiju na všechny tři místa, každé v trochu jiném odstínu.</p>
+    <div class="grid" id="gP"></div>
+  </section>
+
+  <section data-group="I">
+    <div class="mono">03 — Služby</div>
+    <h2>3D ikony služeb</h2>
+    <p class="sub">Čtyři tvary u služeb CRM, Weby, Aplikace a Růst. Najeď myší na kartu a ikony se roztočí rychleji, stejně jako na webu.</p>
+    <div class="grid" id="gI"></div>
+  </section>
+
+  <section data-group="T">
+    <div class="mono">04 — Kontakt</div>
+    <h2>Interaktivní pozadí v kontaktu</h2>
+    <p class="sub">Velká tmavá sekce na konci. Pohni myší nad náhledem.</p>
+    <div class="grid" id="gT"></div>
+  </section>
+
+  <div class="bar"><b id="pick">Moje volba: H-A · P-A · I-A · T-A</b><button id="copy">Zkopírovat</button></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js';
+
+/* ---------------- data ---------------- */
+const H = [
+  { n:'Světelné vlny', d:'Současná verze. Modrofialové světelné stuhy.', mode:0, c:['#2a3cff','#b44dff','#7fd4ff'], seed:0 },
+  { n:'Tekutý kov', d:'Pomalu se přelévající „mramor“ v barvách CLARIX. Klidné a luxusní.', mode:1, c:['#06103f','#2f6bff','#cfe6ff'], seed:1 },
+  { n:'Žhavá koule', d:'Jeden velký lesklý orb s vířícími barvami. Teplé oranžovo-růžové.', mode:3, c:['#ff5a2a','#ff3fa4','#ffd27a'], seed:2 },
+  { n:'Datová vlna', d:'Desítky tenkých linek jako signál nebo zvuková vlna. Technický vzhled.', mode:4, c:['#00e0b8','#2f6bff','#a46bff'], seed:3 },
+];
+const P = [
+  { n:'Polární záře', d:'Současná verze. Měkké barevné skvrny.', mode:2, c:['#4a1cff','#ff4fa0','#ffb25c'], seed:2 },
+  { n:'Kruhy na vodě', d:'Soustředné světelné kruhy, které se šíří od středu.', mode:5, c:['#6b2cff','#2f6bff','#7fe9ff'], seed:4 },
+  { n:'Západ slunce', d:'Tekutý mramor v teplých barvách.', mode:1, c:['#2a0a1f','#ff4f6d','#ffc48a'], seed:6 },
+  { n:'Mátové stuhy', d:'Světelné stuhy v zeleno-modré.', mode:0, c:['#00c2a8','#2e6bff','#c8ff8a'], seed:9 },
+];
+const I = [
+  { n:'Duhové sklo', d:'Současná verze. Průsvitné tvary s duhovým leskem.', style:'glass', shapes:['knot','ico','cone','torus'] },
+  { n:'Chrom', d:'Leštěný kov, který odráží okolí. Čisté a prémiové.', style:'chrome', shapes:['knot','ico','cone','torus'] },
+  { n:'Matná hlína', d:'Pastelové matné tvary, měkké a přátelské. Jiné, oblejší tvary.', style:'clay', shapes:['capsule','sphereCut','box','dodeca'] },
+  { n:'Svítící drát', d:'Drátěné modely se září. Působí technicky, jako hologram.', style:'wire', shapes:['knot','ico','cone','torus'] },
+];
+const T = [
+  { n:'Tečky', d:'Současná verze. Tečky uhýbají myši a rozsvítí se.', kind:'dots' },
+  { n:'Plusy', d:'Mřížka křížků, které se kolem myši zvětší a pootočí.', kind:'plus' },
+  { n:'Siločáry', d:'Krátké čárky, které se natočí směrem k myši.', kind:'lines' },
+  { n:'Magnet', d:'Barevné tečky, které se k myši přitahují místo uhýbání.', kind:'magnet' },
+];
+
+/* ---------------- selection UI ---------------- */
+const pick = { H:0, P:0, I:0, T:0 };
+const L = 'ABCD';
+const renderPick = () => document.getElementById('pick').textContent =
+  'Moje volba: ' + Object.entries(pick).map(([g,i]) => `${g}-${L[i]}`).join(' · ');
+function cards(gid, list, light) {
+  const grid = document.getElementById('g' + gid);
+  return list.map((v, i) => {
+    const el = document.createElement('div');
+    el.className = 'v' + (i === 0 ? ' on' : '');
+    el.innerHTML = `<div class="v__stage${light ? ' light' : ''}"><span class="tag${i===0?' cur':''}">${i===0?'Teď na webu':'Varianta '+L[i]}</span><canvas></canvas></div>
+      <div class="v__meta"><div class="v__id">${gid}-${L[i]}</div><div><div class="v__name">${v.n}</div><div class="v__desc">${v.d}</div></div></div>`;
+    el.onclick = () => { grid.querySelectorAll('.v').forEach(x => x.classList.remove('on')); el.classList.add('on'); pick[gid] = i; renderPick(); };
+    grid.appendChild(el);
+    return el;
+  });
+}
+document.getElementById('copy').onclick = async e => {
+  const t = document.getElementById('pick').textContent;
+  try { await navigator.clipboard.writeText(t); e.target.textContent = 'Zkopírováno'; } catch { e.target.textContent = 'Označ text vlevo'; }
+  setTimeout(() => e.target.textContent = 'Zkopírovat', 1600);
+};
+
+/* ---------------- shader backgrounds ---------------- */
+const FRAG = `precision highp float;
+uniform vec2 r; uniform float t; uniform vec2 m;
+uniform vec3 c1; uniform vec3 c2; uniform vec3 c3; uniform float mode; uniform float seed;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n2(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*r)/r.y; uv+=m*.04;
+  float T=t+seed*10.; vec3 col=vec3(0.);
+  if(mode<.5){
+    for(int i=0;i<7;i++){float fi=float(i);float x=uv.x;
+      float y=sin(x*(1.3+fi*.18)+T*(.28+fi*.04)+fi*1.7+seed)*(.16+fi*.02)+sin(x*(2.9+fi*.3)-T*.21+fi)*.05+x*.32-.06+(fi-3.)*.028;
+      float d=abs(uv.y-y);float w=.004+.018*fi/6.;float g=w/(d+.0035);
+      vec3 c=mix(c1,c2,smoothstep(0.,1.,fract(fi*.27+x*.25+T*.02)));c=mix(c,c3,smoothstep(-.2,.9,x+.2*sin(T*.3)));
+      col+=c*g*.3*smoothstep(1.25,.05,abs(x-.18));float dd=uv.y-y;col+=c*.10*exp(-dd*dd*60.)*smoothstep(1.2,.1,abs(x-.18));}
+    vec2 q=uv-vec2(.35+.05*sin(T*.4),-.12);col+=mix(c1,c3,.5)*.32*exp(-dot(q,q)*5.);
+    col+=c2*.18*exp(-dot(uv-vec2(-.6,.45),uv-vec2(-.6,.45))*3.);
+  } else if(mode<1.5){
+    vec2 p=uv*1.6; float tt=T*.08;
+    vec2 q=vec2(fbm(p+tt),fbm(p+vec2(5.2,1.3)-tt));
+    vec2 w=vec2(fbm(p+3.*q+vec2(1.7,9.2)+tt*1.5),fbm(p+3.*q+vec2(8.3,2.8)-tt));
+    float f=fbm(p+3.5*w);
+    vec3 b=mix(c1,c2,smoothstep(.25,.75,f));
+    b=mix(b,c3,smoothstep(.55,.95,length(w)*.9));
+    float spec=pow(smoothstep(.45,.9,f*length(q)*1.6),3.);
+    col=b*.9+c3*spec*.8;
+    col=-log(max(1.-col,.001))/1.55;
+  } else if(mode<2.5){
+    for(int i=0;i<5;i++){float fi=float(i);
+      vec2 p=vec2(sin(T*.23+fi*2.1+seed)*.75,cos(T*.19+fi*1.37+seed)*.45);
+      vec3 c=fi<1.?c1:(fi<2.?c2:(fi<3.?c3:(fi<4.?mix(c1,c2,.5):mix(c2,c3,.5))));
+      float d=length(uv-p);col+=c*.55*exp(-d*d*(3.2+fi*.4));}
+    col*=1.-.55*smoothstep(.1,.9,abs(uv.y-.1));
+  } else if(mode<3.5){
+    vec2 o=vec2(.12*sin(T*.3),.05*cos(T*.4)); vec2 p=uv-o; float R=.36; float d=length(p);
+    col+=mix(c1,c2,.5)*.35*exp(-max(d-R,0.)*6.);
+    if(d<R){float z=sqrt(1.-d*d/(R*R));vec3 nrm=vec3(p/R,z);
+      float a=atan(nrm.y,nrm.x);float sw=fbm(vec2(a*1.2+T*.25,z*3.-T*.2)+nrm.xy*2.);
+      vec3 b=mix(c1,c2,smoothstep(.3,.7,sw));b=mix(b,c3,smoothstep(.55,.85,sw+.25*nrm.y));
+      float fr=pow(1.-z,2.5);float sp=pow(max(dot(nrm,normalize(vec3(-.4,.5,.8))),0.),40.);
+      col=b*(.55+.6*z)+c3*fr*1.2+vec3(1.)*sp*1.4;
+      col*=smoothstep(R,R-.006,d);}
+    col+=c2*.08*exp(-dot(uv+vec2(.6,.3),uv+vec2(.6,.3))*4.);
+  } else if(mode<4.5){
+    for(int i=0;i<28;i++){float fi=float(i)/27.;
+      float y=(fi-.5)*.9+sin(uv.x*(2.5+fi*2.)+T*(.5+fi*.4)+fi*6.)*.06*(.3+fi)+sin(uv.x*7.-T*1.3+fi*3.)*.012;
+      float d=abs(uv.y-y);vec3 c=mix(c1,c2,smoothstep(-.8,.8,uv.x));c=mix(c,c3,fi);
+      float amp=smoothstep(.95,.1,abs(uv.x));col+=c*(.0016/(d+.0012))*.22*amp;}
+    col+=c2*.12*exp(-uv.y*uv.y*6.);
+  } else {
+    vec2 o=vec2(.25*sin(T*.2),.12*cos(T*.27));float d=length(uv-o);float a=atan(uv.y-o.y,uv.x-o.x);
+    for(int i=0;i<3;i++){float fi=float(i);
+      float ring=abs(fract(d*3.2-T*.18-fi*.33)-.5);
+      vec3 c=fi<1.?c1:(fi<2.?c2:c3);
+      col+=c*(.012/(ring+.012))*.22*exp(-d*1.4)*(.75+.25*sin(a*3.+T+fi));}
+    col+=mix(c1,c3,.4)*.35*exp(-d*d*10.);
+  }
+  col=1.-exp(-col*1.55);
+  col+=(h(gl_FragCoord.xy+fract(t))-.5)*.04;
+  gl_FragColor=vec4(col,1.);
+}`;
+const hex = s => [1,3,5].map(i => parseInt(s.slice(i,i+2),16)/255);
+const mouse = { x:0, y:0, tx:0, ty:0 };
+addEventListener('pointermove', e => { mouse.tx = e.clientX/innerWidth-.5; mouse.ty = .5-e.clientY/innerHeight; });
+(function tick(){ mouse.x += (mouse.tx-mouse.x)*.05; mouse.y += (mouse.ty-mouse.y)*.05; requestAnimationFrame(tick); })();
+
+function glLayer(canvas, pal) {
+  const gl = canvas.getContext('webgl', { antialias:false, alpha:false });
+  if (!gl) { canvas.style.background = `linear-gradient(120deg,${pal.c.join(',')})`; return; }
+  const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  const U = n => gl.getUniformLocation(pr, n);
+  pal.c.forEach((c,i) => gl.uniform3fv(U('c'+(i+1)), hex(c)));
+  gl.uniform1f(U('mode'), pal.mode); gl.uniform1f(U('seed'), pal.seed);
+  let vis = false, w = 1, hh = 1; const dpr = Math.min(devicePixelRatio||1, 1.5);
+  const rs = () => { w = Math.max(1, Math.round(canvas.clientWidth*dpr)); hh = Math.max(1, Math.round(canvas.clientHeight*dpr)); canvas.width = w; canvas.height = hh; gl.viewport(0,0,w,hh); };
+  new ResizeObserver(rs).observe(canvas); rs();
+  new IntersectionObserver(([e]) => vis = e.isIntersecting, { rootMargin:'100px' }).observe(canvas);
+  const t0 = performance.now();
+  (function f(now){ if (vis) { gl.uniform2f(U('r'),w,hh); gl.uniform1f(U('t'),(now-t0)/1000); gl.uniform2f(U('m'),mouse.x,mouse.y); gl.drawArrays(gl.TRIANGLES,0,3); } requestAnimationFrame(f); })(t0);
+}
+cards('H', H).forEach((el,i) => glLayer(el.querySelector('canvas'), H[i]));
+cards('P', P).forEach((el,i) => glLayer(el.querySelector('canvas'), P[i]));
+
+/* ---------------- 3D icon sets ---------------- */
+const GEO = {
+  knot: () => new THREE.TorusKnotGeometry(.62,.2,220,32,2,3),
+  ico: () => new THREE.IcosahedronGeometry(.95,0),
+  cone: () => new THREE.ConeGeometry(.9,1.6,3,1),
+  torus: () => new THREE.TorusGeometry(.72,.3,48,128),
+  capsule: () => new THREE.CapsuleGeometry(.45,.7,16,32),
+  sphereCut: () => new THREE.SphereGeometry(.85,64,32,0,Math.PI*1.5),
+  box: () => { const g = new THREE.BoxGeometry(1.15,1.15,1.15,6,6,6); const p = g.attributes.position, v = new THREE.Vector3();
+    for (let i=0;i<p.count;i++){ v.fromBufferAttribute(p,i); const n = v.clone().normalize().multiplyScalar(.82); v.lerp(n,.35); p.setXYZ(i,v.x,v.y,v.z);} g.computeVertexNormals(); return g; },
+  dodeca: () => new THREE.DodecahedronGeometry(.9,0),
+};
+const tints = ['#7aa7ff','#b98cff','#8ff0ff','#ff9e7a'];
+const clay = ['#ff7aa2','#6f9dff','#ffc23d','#3fcf96'];
+function mat(style, i) {
+  if (style === 'glass') return new THREE.MeshPhysicalMaterial({ color:tints[i], metalness:.15, roughness:.08, transmission:.55, thickness:1.2, ior:1.6, iridescence:1, iridescenceIOR:1.8, iridescenceThicknessRange:[180,900], clearcoat:1, clearcoatRoughness:.05, envMapIntensity:1.6 });
+  if (style === 'chrome') return new THREE.MeshPhysicalMaterial({ color:'#ffffff', metalness:1, roughness:.12, clearcoat:1, envMapIntensity:2.2 });
+  if (style === 'clay') return new THREE.MeshPhysicalMaterial({ color:clay[i], metalness:0, roughness:.7, sheen:.4, sheenColor:'#ffffff', envMapIntensity:.7 });
+  return new THREE.MeshBasicMaterial({ color:['#5b8cff','#9f6bff','#3ee6ff','#ff7a5b'][i], wireframe:true, transparent:true, opacity:.9 });
+}
+cards('I', I, true).forEach((el, si) => {
+  const set = I[si], canvas = el.querySelector('canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+  if (set.style === 'wire') el.querySelector('.v__stage').style.background = '#05060c';
+  const cam = new THREE.PerspectiveCamera(30,4/3,.1,50); cam.position.set(0,0,9);
+  const meshes = set.shapes.map((s,i) => {
+    const m = new THREE.Mesh(GEO[s](), mat(set.style,i));
+    m.position.set((i%2 ? 1.25 : -1.25), (i<2 ? .95 : -.95), 0);
+    if (set.style === 'wire') { const glow = new THREE.Mesh(m.geometry, new THREE.MeshBasicMaterial({ color:m.material.color, transparent:true, opacity:.12 })); glow.scale.setScalar(1.02); m.add(glow); }
+    scene.add(m); return m;
+  });
+  const l1 = new THREE.PointLight('#5b8cff',18,10); l1.position.set(-2,1.5,3); scene.add(l1);
+  const l2 = new THREE.PointLight('#ff5bd1',14,10); l2.position.set(2,-1.5,3); scene.add(l2);
+  if (set.style === 'clay') scene.add(new THREE.DirectionalLight('#ffffff',2.2).translateX(2).translateY(3).translateZ(4));
+  const rs = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); };
+  new ResizeObserver(rs).observe(canvas); rs();
+  let vis = false, hov = 0, hovT = 0;
+  new IntersectionObserver(([e]) => vis = e.isIntersecting, { rootMargin:'80px' }).observe(canvas);
+  el.addEventListener('pointerenter', () => hovT = 1); el.addEventListener('pointerleave', () => hovT = 0);
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = clock.getDelta(); if (!vis) return;
+    hov += (hovT-hov)*.08;
+    meshes.forEach((m,i) => { m.rotation.y += dt*(.45+hov*1.6); m.rotation.x = Math.sin(clock.elapsedTime*.6+i)*.35; m.scale.setScalar(1+hov*.08); });
+    renderer.render(scene, cam);
+  });
+});
+
+/* ---------------- contact backgrounds (2D) ---------------- */
+cards('T', T).forEach((el, ti) => {
+  const kind = T[ti].kind, cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), stage = el.querySelector('.v__stage');
+  let W, Hh, pts = [], mx = -9999, my = -9999, vis = false, t = 0; const dpr = Math.min(devicePixelRatio||1,2), GAP = kind === 'lines' ? 20 : 18;
+  const build = () => { W = cv.clientWidth; Hh = cv.clientHeight; cv.width = W*dpr; cv.height = Hh*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    pts = []; for (let y=GAP/2;y<Hh;y+=GAP) for (let x=GAP/2;x<W;x+=GAP) pts.push({ x, y, ox:x, oy:y, s:0, a:0 }); };
+  new ResizeObserver(build).observe(cv); build();
+  new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(cv);
+  stage.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX-r.left; my = e.clientY-r.top; });
+  stage.addEventListener('pointerleave', () => { mx = my = -9999; });
+  (function draw(){
+    requestAnimationFrame(draw); if (!vis) return; t += .016; ctx.clearRect(0,0,W,Hh);
+    const ax = mx > -999 ? mx : W/2 + Math.cos(t*.6)*W*.3, ay = mx > -999 ? my : Hh/2 + Math.sin(t*.9)*Hh*.25, R = 120;
+    for (const d of pts) {
+      const dx = d.ox-ax, dy = d.oy-ay, dist = Math.hypot(dx,dy) || 1, f = Math.max(0, 1-dist/R);
+      d.s += (f-d.s)*.12;
+      if (kind === 'dots' || kind === 'magnet') {
+        const dir = kind === 'dots' ? 1 : -.9, push = kind === 'dots' ? 14 : 22;
+        d.x += (d.ox + dx/dist*f*push*dir - d.x)*.12; d.y += (d.oy + dy/dist*f*push*dir - d.y)*.12;
+        if (kind === 'dots') ctx.fillStyle = d.s > .02 ? `rgba(${120+135*d.s|0},${170+85*d.s|0},255,${.16+d.s*.84})` : 'rgba(255,255,255,.16)';
+        else { const hue = 220 + (d.ox/W)*110; ctx.fillStyle = `hsla(${hue},95%,${55+15*d.s}%,${.22+d.s*.78})`; }
+        ctx.beginPath(); ctx.arc(d.x, d.y, (kind==='magnet'?1.3:1) + d.s*(kind==='magnet'?3.2:2.2), 0, 6.283); ctx.fill();
+      } else if (kind === 'plus') {
+        const s = 2.5 + d.s*5, rot = d.s*Math.PI/4;
+        ctx.save(); ctx.translate(d.ox, d.oy); ctx.rotate(rot);
+        ctx.strokeStyle = d.s > .02 ? `rgba(${110+145*d.s|0},${160+95*d.s|0},255,${.2+d.s*.8})` : 'rgba(255,255,255,.18)';
+        ctx.lineWidth = 1 + d.s; ctx.beginPath(); ctx.moveTo(-s,0); ctx.lineTo(s,0); ctx.moveTo(0,-s); ctx.lineTo(0,s); ctx.stroke(); ctx.restore();
+      } else {
+        const target = Math.atan2(ay-d.oy, ax-d.ox), idle = Math.sin(d.ox*.02 + d.oy*.015 + t*.8)*.6;
+        const want = d.s > .01 ? target : idle; let da = want - d.a; da = Math.atan2(Math.sin(da), Math.cos(da)); d.a += da*.08;
+        const len = 5 + d.s*7; ctx.strokeStyle = d.s > .02 ? `rgba(${120+135*d.s|0},${170+85*d.s|0},255,${.25+d.s*.75})` : 'rgba(255,255,255,.2)';
+        ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(d.ox - Math.cos(d.a)*len, d.oy - Math.sin(d.a)*len); ctx.lineTo(d.ox + Math.cos(d.a)*len, d.oy + Math.sin(d.a)*len); ctx.stroke();
+      }
+    }
+  })();
+});
+</script>
+</body>
+</html>
