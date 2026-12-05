@@ -12,7 +12,7 @@ const VARIANTS = {
   A: 'Světelné vlny (teď)',
   B: 'Tekutý chrom',
   C: 'Skleněné C',
-  D: 'Částice CLARIX',
+  D: 'Nápis CLARIX',
   E: 'Hedvábí',
 };
 
@@ -121,40 +121,61 @@ function glassC({ scene, renderer }) {
   };
 }
 
-/* ---------- D: particle morph (sphere -> CLARIX -> knot) ---------- */
-async function particles({ scene, U, camera }) {
+/* ---------- D: particle word CLARIX, changing moods ---------- */
+async function particles({ scene, camera }) {
   scene.background = new THREE.Color('#04050b');
-  scene.add(glow('#2f6bff', 8, 0, 0, -3, .3));
-  const N = 34000;
-  const rnd = Math.random;
-  const sphere = new Float32Array(N * 3), knot = new Float32Array(N * 3), text = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) {
-    const y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), th = i * 2.399963;
-    const R = 1.45 + (rnd() - .5) * .06;
-    sphere.set([Math.cos(th) * rr * R, y * R, Math.sin(th) * rr * R], i * 3);
-    const t = rnd() * Math.PI * 2, k = 2 + Math.cos(3 * t);
-    const off = new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize().multiplyScalar(Math.cbrt(rnd()) * .3);
-    knot.set([k * Math.cos(2 * t) * .55 + off.x, k * Math.sin(2 * t) * .55 + off.y, Math.sin(3 * t) * .55 + off.z], i * 3);
-  }
-  await document.fonts.load('700 220px Inter').catch(() => {});
-  const cv = document.createElement('canvas'); cv.width = 1400; cv.height = 320;
+  scene.add(glow('#2f6bff', 9, 0, 0, -3, .32));
+  const N = 30000, rnd = Math.random;
+
+  /* sample the word: filled pixels + outline pixels */
+  await document.fonts.load('700 250px Inter').catch(() => {});
+  const CW = 1400, CH = 320, cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
   const c2 = cv.getContext('2d'); c2.fillStyle = '#fff'; c2.font = '700 250px Inter, Helvetica, Arial, sans-serif';
-  c2.textAlign = 'center'; c2.textBaseline = 'middle'; c2.letterSpacing = '-8px'; c2.fillText('CLARIX', 700, 170);
-  const px = c2.getImageData(0, 0, 1400, 320).data, pts = [];
-  for (let y = 0; y < 320; y += 2) for (let x = 0; x < 1400; x += 2) if (px[(y * 1400 + x) * 4 + 3] > 128) pts.push(x, y);
-  const W = 5;
-  for (let i = 0; i < N; i++) {
-    const j = (Math.floor(rnd() * pts.length / 2)) * 2;
-    text.set([(pts[j] / 1400 - .5) * W + (rnd() - .5) * .02, -(pts[j + 1] / 320 - .5) * W * 320 / 1400, (rnd() - .5) * .18], i * 3);
+  c2.textAlign = 'center'; c2.textBaseline = 'middle'; c2.letterSpacing = '-8px'; c2.fillText('CLARIX', CW / 2, 170);
+  const px = c2.getImageData(0, 0, CW, CH).data, A = (x, y) => px[(y * CW + x) * 4 + 3] > 128;
+  const fill = [], edge = [];
+  for (let y = 4; y < CH - 4; y += 2) for (let x = 4; x < CW - 4; x += 2) if (A(x, y)) {
+    fill.push(x, y);
+    if (!A(x + 4, y) || !A(x - 4, y) || !A(x, y + 4) || !A(x, y - 4)) edge.push(x, y);
   }
-  const shapes = [sphere, text, knot];
-  const pos = new Float32Array(sphere), col = new Float32Array(N * 3), delay = new Float32Array(N), phase = new Float32Array(N);
+  const W = 5, toX = x => (x / CW - .5) * W, toY = y => -(y / CH - .5) * W * CH / CW;
+  const bx = new Float32Array(N), by = new Float32Array(N), bz = new Float32Array(N);
+  const ox = new Float32Array(N), oy = new Float32Array(N);
+  const dx3 = new Float32Array(N * 3), rr = new Float32Array(N), ph = new Float32Array(N), delay = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const j = Math.floor(rnd() * fill.length / 2) * 2, e = Math.floor(rnd() * edge.length / 2) * 2;
+    bx[i] = toX(fill[j]) + (rnd() - .5) * .015; by[i] = toY(fill[j + 1]) + (rnd() - .5) * .015; bz[i] = (rnd() - .5) * .16;
+    ox[i] = toX(edge[e]) + (rnd() - .5) * .01; oy[i] = toY(edge[e + 1]) + (rnd() - .5) * .01;
+    const v = new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize();
+    dx3.set([v.x, v.y, v.z], i * 3); rr[i] = rnd(); ph[i] = rnd() * 6.283;
+    delay[i] = (bx[i] / W + .5) * .35 + rnd() * .1; // wipe left -> right
+  }
+
+  /* the different "moods" of the word */
+  const out = [0, 0, 0];
+  const MODES = {
+    solid(i, t) { out[0] = bx[i] + Math.sin(t * 1.3 + ph[i]) * .006; out[1] = by[i] + Math.cos(t * 1.1 + ph[i]) * .006; out[2] = bz[i]; },
+    wave(i, t) { const x = bx[i]; out[0] = x; out[1] = by[i] + Math.sin(x * 1.8 + t * 2.2) * .12; out[2] = bz[i] + Math.sin(x * 2.2 - t * 2.5) * .5; },
+    outline(i, t) { out[0] = ox[i]; out[1] = oy[i]; out[2] = bz[i] * .25 + Math.sin(t * 2 + ph[i]) * .01; },
+    scatter(i, t) { const k = .7 + rr[i] * 1.8, d = i * 3; out[0] = bx[i] + dx3[d] * k + Math.sin(t * .5 + ph[i]) * .15; out[1] = by[i] + dx3[d + 1] * k * .8 + Math.cos(t * .4 + ph[i]) * .15; out[2] = bz[i] + dx3[d + 2] * k * 1.2; },
+    slices(i, t) { const b = Math.floor((by[i] + 1) * 11), h = Math.sin(b * 12.9898 + Math.floor(t * 2.5) * 3.1) * 43758.5453; const r = h - Math.floor(h);
+      out[0] = bx[i] + (b % 2 ? 1 : -1) * (.03 + r * .13) * (.6 + .4 * Math.sin(t * 3 + b)); out[1] = by[i]; out[2] = bz[i] + (r - .5) * .15; },
+    swirl(i, t) {
+      const x = bx[i], y = by[i], d = Math.hypot(x, y), a = 1.7 * Math.exp(-d * .55) * Math.sin(t * .8 + .6);
+      const c = Math.cos(a), s = Math.sin(a); out[0] = x * c - y * s; out[1] = x * s + y * c; out[2] = bz[i] + Math.sin(d * 3 - t * 2) * .22;
+    },
+    rain(i, t) { const f = (t * .35 + rr[i]) % 1; out[0] = bx[i] + Math.sin(ph[i] + t) * .02; out[1] = by[i] + (rr[i] < .25 ? -f * 1.4 : 0); out[2] = bz[i]; },
+  };
+  const SEQ = ['solid', 'wave', 'outline', 'solid', 'scatter', 'slices', 'swirl', 'solid', 'rain', 'outline'];
+
+  const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
   const pal = [new THREE.Color('#2f6bff'), new THREE.Color('#9b5cff'), new THREE.Color('#7fe9ff')], tmp = new THREE.Color();
   for (let i = 0; i < N; i++) {
-    const u = (sphere[i * 3] / 1.45 + 1) / 2;
-    tmp.copy(pal[0]).lerp(u < .5 ? pal[1] : pal[2], Math.abs(u - .5) * 2);
-    if (rnd() < .04) tmp.set('#ffffff');
-    col.set([tmp.r, tmp.g, tmp.b], i * 3); delay[i] = rnd() * .45; phase[i] = rnd() * 6.283;
+    pos.set([bx[i], by[i], bz[i]], i * 3);
+    const u = bx[i] / W + .5;
+    tmp.copy(pal[0]).lerp(u < .5 ? pal[1] : pal[2], Math.abs(u - .5) * 2).lerp(new THREE.Color('#ffffff'), .35);
+    if (rnd() < .05) tmp.set('#ffffff');
+    col.set([tmp.r, tmp.g, tmp.b], i * 3);
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -163,35 +184,33 @@ async function particles({ scene, U, camera }) {
     uniforms: { uSize: { value: 20 }, uPR: { value: Math.min(devicePixelRatio, 1.75) } },
     vertexShader: `attribute vec3 aColor;varying vec3 vC;uniform float uSize;uniform float uPR;
       void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*uPR/-mv.z;vC=aColor;}`,
-    fragmentShader: `varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);a*=a;gl_FragColor=vec4(vC*a*.9,a);}`,
+    fragmentShader: `varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);a*=a;gl_FragColor=vec4(vC*a*.8,a);}`,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
-  const pts3 = new THREE.Points(geo, mat);
-  const g = new THREE.Group(); g.add(pts3); scene.add(g);
-  const HOLD = 3.2, MORPH = 2.2;
-  const mw = new THREE.Vector3(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), inv = new THREE.Matrix4();
+  const g = new THREE.Group(); g.add(new THREE.Points(geo, mat)); scene.add(g);
+
+  const HOLD = 2.6, MORPH = 2;
+  const mw = new THREE.Vector3(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), inv = new THREE.Matrix4(), v2 = new THREE.Vector2();
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   return {
     obj: g, scale: 1, bloom: [.65, .5, .2],
     update(t, m, hasMouse) {
-      const cyc = HOLD + MORPH, k = Math.floor(t / cyc), ph = t - k * cyc;
-      const A = shapes[k % 3], B = shapes[(k + 1) % 3];
-      const raw = Math.max(0, (ph - HOLD) / MORPH);
-      const isText = (k % 3 === 1 && raw < .5) || (k % 3 === 0 && raw > .5);
-      if (isText) { const r = Math.atan2(Math.sin(g.rotation.y), Math.cos(g.rotation.y)); g.rotation.y = r * .95; } else g.rotation.y += .004;
+      const cyc = HOLD + MORPH, k = Math.floor(t / cyc), p = t - k * cyc;
+      const fa = MODES[SEQ[k % SEQ.length]], fb = MODES[SEQ[(k + 1) % SEQ.length]];
+      const raw = Math.max(0, (p - HOLD) / MORPH);
+      g.rotation.y = Math.sin(t * .4) * .1 + m.x * .25;
       g.rotation.x = -m.y * .2;
       let mx = 999, my = 999;
       if (hasMouse) {
-        ray.setFromCamera(new THREE.Vector2(m.sx, m.sy), camera);
+        ray.setFromCamera(v2.set(m.sx, m.sy), camera);
         if (ray.ray.intersectPlane(plane, mw)) { g.updateMatrixWorld(); mw.applyMatrix4(inv.copy(g.matrixWorld).invert()); mx = mw.x; my = mw.y; }
       }
       for (let i = 0; i < N; i++) {
-        const i3 = i * 3;
-        const f = ease(Math.min(1, Math.max(0, (raw - delay[i]) / (1 - .45))));
-        let x = A[i3] + (B[i3] - A[i3]) * f, y = A[i3 + 1] + (B[i3 + 1] - A[i3 + 1]) * f, z = A[i3 + 2] + (B[i3 + 2] - A[i3 + 2]) * f;
-        const w = Math.sin(t * 1.3 + phase[i]) * .018; x += w; y += Math.cos(t * 1.1 + phase[i]) * .018;
+        const i3 = i * 3, f = raw > 0 ? ease(Math.min(1, Math.max(0, (raw - delay[i]) / .55))) : 0;
+        fa(i, t); let x = out[0], y = out[1], z = out[2];
+        if (f > 0) { fb(i, t); x += (out[0] - x) * f; y += (out[1] - y) * f; z += (out[2] - z) * f; }
         const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
-        if (d2 < .6) { const d = Math.sqrt(d2) || .001, p = (1 - d / .775) ** 2 * .55; x += dx / d * p; y += dy / d * p; z += p * .6; }
+        if (d2 < .6) { const d = Math.sqrt(d2) || .001, q = (1 - d / .775) ** 2 * .55; x += dx / d * q; y += dy / d * q; z += q * .6; }
         pos[i3] += (x - pos[i3]) * .1; pos[i3 + 1] += (y - pos[i3 + 1]) * .1; pos[i3 + 2] += (z - pos[i3 + 2]) * .1;
       }
       geo.attributes.position.needsUpdate = true;
@@ -262,7 +281,7 @@ async function start(v) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, .1, 60); camera.position.set(0, 0, 7);
-  const U = { uTime: { value: 0 }, uMouse: { value: new THREE.Vector2() } };
+  const U = { uTime: { value: 0 }, uMouse: { value: new THREE.Vector2() } }; window.__heroU = U;
   const fx = await BUILD[v]({ scene, renderer, camera, U });
   card.classList.toggle('fx-dim', !!fx.dim);
   const composer = new EffectComposer(renderer);
