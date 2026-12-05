@@ -1,0 +1,187 @@
+/* CLARIX — CZ / EN language switch.
+   Czech is in the HTML; English is matched by each element's Czech text. */
+(() => {
+  const EN = {
+    "Developer studiowe know how": "Developer studio<br>we know how",
+    "Služby": "Services",
+    "Projekty": "Projects",
+    "O nás": "About us",
+    "Nezávazná konzultace": "Free consultation",
+    "Technologie – strategie – výsledky": "Technology – strategy – results",
+    "Digitální produkty, které váš byznys": "Digital products that help your business",
+    "akcelerují": "grow",
+    "škálují": "scale",
+    "automatizují": "automate",
+    "Prozkoumat služby": "Explore our services",
+    "Naše projekty": "Our projects",
+    "Špičkové inženýrství se potkává se selským rozumem": "Top-tier engineering meets <span class=\"accent\">plain common sense</span>",
+    "Podnikový CRM systém": "Enterprise CRM system",
+    "CRM pro sociální služby": "CRM for social care",
+    "Audit výdajů v Google Ads": "Google Ads spend audit",
+    "B2B platforma pro leady": "B2B lead platform",
+    "CRM na míru": "Custom CRM",
+    "Zubařská klinika": "Dental clinic",
+    "Interní CRM aplikace": "Internal CRM app",
+    "Automatický audit webů": "Automated website audit",
+    "Kontrola PPC kampaní": "PPC campaign control",
+    "Správce souborů pro macOS": "File manager for macOS",
+    "Média a tvorba obsahu": "Media & content creation",
+    "Specializované řešení": "Specialised solution",
+    "AI a automatizace": "AI & automation",
+    "Bezpečnost": "Security",
+    "Logistika": "Logistics",
+    "„Než napíšeme první řádek, chceme do hloubky poznat vaše procesy a cíle. Technologie pro nás nejsou cílem, ale nástrojem k reálnému růstu.“": "“Before we write the first line of code, we want to understand your processes and goals in depth. Technology is not our goal – it is a tool for real growth.”",
+    "Tým CLARIX": "The CLARIX team",
+    "Developer Studio · Praha": "Developer Studio · Prague",
+    "Technologie pro byznys": "Technology for business",
+    "Řešení, která šetří náklady a otevírají nové prodejní kanály": "Solutions that <span class=\"accent\">cut costs</span> and open new sales channels",
+    "Digitalizujeme a zjednodušujeme firemní agendu. Do hloubky poznáme vaše procesy, identifikujeme problémová místa a automatizujeme denní práci. Výsledkem je maximální efektivita, úspora času a vyšší výkon.": "We digitise and simplify your company’s workload. We get to know your processes in depth, pinpoint the bottlenecks and automate the daily routine. The result: maximum efficiency, time saved and higher performance.",
+    "Jak to u nás funguje": "How we work",
+    "Našeslužby": "Our<br>services",
+    "Od komplexních CRM po mobilní aplikace a výkonnostní marketing. Spojujeme strategii, technologie a design, abychom vytvářeli produkty s měřitelnými výsledky.": "From complex CRM to mobile apps and performance marketing. We combine strategy, technology and design to build products with measurable results.",
+    "CRM a firemní systémy": "CRM & business systems",
+    "Analýza a návrh řešení": "Analysis & solution design",
+    "Implementace a integrace": "Implementation & integration",
+    "Migrace dat": "Data migration",
+    "Automatizace administrativy": "Admin automation",
+    "Uživatelská oprávnění": "User permissions",
+    "Školení a dlouhodobá podpora": "Training & long-term support",
+    "Infrastruktura, která šetří čas, eliminuje lidské chyby a dává managementu přehled nad každým procesem. Spojíme izolované programy do jednoho funkčního celku.": "Infrastructure that saves time, eliminates human error and gives management full visibility over every process. We connect isolated tools into one working whole.",
+    "Weby nové generace": "Next-generation websites",
+    "AI-ready architektura": "AI-ready architecture",
+    "Technické SEO": "Technical SEO",
+    "Obsah pro AI odpovědi": "Content for AI answers",
+    "Rychlost a sémantika": "Speed & semantics",
+    "Moderní design a UX": "Modern design & UX",
+    "Konverze": "Conversion",
+    "Rychlé, srozumitelné weby, kterým rozumí vyhledávače i AI asistenti. Připravené na nová pravidla SEO a na budoucnost online vyhledávání.": "Fast, clear websites understood by search engines and AI assistants alike. Ready for the new SEO rules and the future of online search.",
+    "Aplikace na míru": "Custom applications",
+    "Webové aplikace": "Web apps",
+    "Mobilní aplikace": "Mobile apps",
+    "E-commerce a B2B platformy": "E-commerce & B2B platforms",
+    "Integrace s existujícími systémy": "Integration with existing systems",
+    "Škálovatelná architektura": "Scalable architecture",
+    "Webové a mobilní aplikace, které přesně plní svůj obchodní účel. Zastřešíme celý proces od zadání až po publikaci.": "Web and mobile apps that serve their business purpose precisely. We cover the whole process from brief to launch.",
+    "Růst a výkonnostní marketing": "Growth & performance marketing",
+    "Kvalifikace leadů": "Lead qualification",
+    "Propojíme analýzu firmy, trhu a konkurence s konkrétním plánem růstu. Z reklamního rozpočtu vytěžíme víc a předáme obchodu kontakty s kontextem.": "We connect analysis of your company, market and competitors with a concrete growth plan. We get more out of your ad budget and hand sales leads with context.",
+    "Probrat projekt s námi": "Talk to us about a project",
+    "Všechny služby": "All services",
+    "Projektya reference": "Projects &amp;<br>references",
+    "Úspěšné projekty, skutečné výsledky. Podívejte se, jak naše technologická řešení pomáhají firmám růst, škálovat a automatizovat procesy.": "Successful projects, real results. See how our technology helps companies grow, scale and automate their processes.",
+    "Jeden centrální CRM místo roztříštěných systémů": "One central CRM instead of scattered systems",
+    "Zobrazit projekt": "View project",
+    "AI, která najde zbytečně utracené peníze v Google Ads": "AI that finds wasted money in Google Ads",
+    "Automatizované získávání B2B leadů s AI scoringem": "Automated B2B lead generation with AI scoring",
+    "Všechny projekty": "All projects",
+    "Realizovaných projektů": "Delivered projects",
+    "Oborů a specializací": "Industries & specialisations",
+    "Záznamů v jednom CRM": "Records in a single CRM",
+    "Čísla z našeho portfolia: od CRM pro sociální služby přes AI nástroje pro marketing až po logistiku. Každý projekt navrhuje, staví a podporuje tým CLARIX.": "Numbers from our portfolio: from CRM for social care to AI marketing tools and logistics. Every project is designed, built and supported by the CLARIX team.",
+    "Váš další krok": "Your next move",
+    "Postavit nový produkt": "Build a new product",
+    "Od první schůzky po funkční systém. Transparentní spolupráce, přesně definovaná od A do Z.": "From the first meeting to a working system. Transparent collaboration, defined from A to Z.",
+    "Discovery & analýza procesů": "Discovery & process analysis",
+    "Vizuální prototyp ještě před vývojem": "Visual prototype before development",
+    "Jasné milníky a fixní finanční rámec": "Clear milestones and a fixed budget",
+    "Rychlé iterace, žádné týdny ticha": "Fast iterations, no weeks of silence",
+    "Bezpečné nasazení a zaškolení týmu": "Safe rollout and team training",
+    "Probrat nový produkt": "Let’s talk product build",
+    "Nastartovat růst": "Kick-start growth",
+    "Strategií, realizací a řízením výkonu. Pro firmy, které chtějí více zákazníků a lepší obchodní výsledky.": "Through strategy, execution and performance management. For companies that want more customers and better results.",
+    "Analýza firmy, trhu a konkurence": "Company, market and competitor analysis",
+    "Google Ads, Meta Ads a Sklik": "Google Ads, Meta Ads and Sklik",
+    "Lead generation a kvalifikace kontaktů": "Lead generation and qualification",
+    "Předání obchodu s kontextem": "Hand-over to sales with context",
+    "Řízení podle výsledků, ne formulářů": "Managed by results, not form fills",
+    "Probrat růst firmy": "Let’s talk growth",
+    "SCROLLUJTE DÁL": "KEEP SCROLLING",
+    "Naše DNA": "Our DNA",
+    "Jak přemýšlíme": "How we think",
+    "Více o nás": "More about us",
+    "01 / Byznys": "01 / Business",
+    "Myslíme byznysově": "We think business",
+    "Nedodáváme jen kód, dodáváme řešení. Tvoříme software, který se zaplatí.": "We don’t just deliver code, we deliver solutions. We build software that pays for itself.",
+    "02 / Kvalita": "02 / Quality",
+    "Technologická excelence": "Technological excellence",
+    "Architekturu stavíme tak, aby byla bezpečná, škálovatelná a udržitelná i za několik let.": "We build architecture that stays secure, scalable and maintainable for years to come.",
+    "03 / Důvěra": "03 / Trust",
+    "Absolutní transparentnost": "Absolute transparency",
+    "Upřímná komunikace, pevné termíny a jasně definované rozpočty.": "Honest communication, firm deadlines and clearly defined budgets.",
+    "Začněte svůj projekts CLARIX": "Start your project<br>with CLARIX",
+    "Častéotázky": "Answered<br>questions",
+    "Odpovědi pro majitele a manažery, kteří hledají dlouhodobého technologického partnera pro vývoj, weby a růst.": "Answers for owners and managers looking for a long-term technology partner for development, websites and growth.",
+    "Pro jaké projekty je CLARIX ten pravý partner?": "What projects is CLARIX the right partner for?",
+    "Pro firmy, které chtějí software, web nebo marketing postavený na míru jejich byznysu: CRM a firemní systémy, B2B a e-commerce platformy, webové a mobilní aplikace, weby nové generace a řízený růst přes reklamu a lead generation.": "Companies that want software, a website or marketing tailored to their business: CRM and business systems, B2B and e-commerce platforms, web and mobile apps, next-generation websites and managed growth through advertising and lead generation.",
+    "Jak probíhá spolupráce?": "How does the collaboration work?",
+    "Ve čtyřech fázích: Discovery & analýza, technologická architektura s vizuálním prototypem, harmonogram a rozpočet s jasnými milníky a nakonec realizace a nasazení včetně zaškolení vašeho týmu.": "In four phases: discovery & analysis, technology architecture with a visual prototype, timeline and budget with clear milestones, and finally delivery and rollout including training for your team.",
+    "Jak hlídáte termíny a rozpočet?": "How do you manage deadlines and budget?",
+    "Před vývojem připravíme detailní mapu projektu s milníky, prioritami a fixním finančním rámcem. Pracujeme v rychlých iteracích, takže máte nad produktem neustálou kontrolu a první verze dostáváte velmi brzy.": "Before development we prepare a detailed project map with milestones, priorities and a fixed budget. We work in fast iterations, so you stay in control of the product and get the first versions very early.",
+    "Co znamená „web nové generace“?": "What is a “next-generation website”?",
+    "Web, kterému rozumí vyhledávače i AI asistenti: jasná struktura, strojově čitelná data, technické SEO, rychlé načtení i na mobilu a obsah psaný tak, aby z něj AI dokázala vytáhnout přímou odpověď.": "A website that search engines and AI assistants understand: clear structure, machine-readable data, technical SEO, fast loading on mobile and content written so AI can pull a direct answer from it.",
+    "Můžu si objednat jen jednu službu?": "Can I order just one service?",
+    "Ano. Jednorázová analýza, jasně vymezený projekt nebo dlouhodobá spolupráce – vždy podle cíle a předem dohodnutého rozsahu. Reklamní kampaně jsou i samostatná služba bez nutnosti objednat další projekty.": "Yes. A one-off analysis, a clearly scoped project or a long-term partnership – always based on your goal and an agreed scope. Ad campaigns are also available as a standalone service.",
+    "Jak pracujete s lead generation?": "How do you approach lead generation?",
+    "Jako s řízeným systémem: vyhodnocení byznysu, strategie a realizace kampaní, ověření kontaktu, kvalifikovaný lead a následná péče. Sledujeme, které zdroje přinášejí obchodně relevantní příležitosti.": "As a managed system: business assessment, campaign strategy and execution, contact verification, a qualified lead and follow-up care. We track which sources bring commercially relevant opportunities.",
+    "Pracujete i s investičními projekty?": "Do you work with investment projects?",
+    "Ano, fundraising je naše hlavní specializace v lead generation – dluhopisové emise, fondy kvalifikovaných investorů a developerské projekty. Regulované investiční úkony a poradenství vykonává příslušně oprávněný subjekt.": "Yes, fundraising is our main lead-generation specialisation – bond issues, qualified investor funds and development projects. Regulated investment activities and advice are carried out by a duly authorised entity.",
+    "Jak vás kontaktovat?": "How can I contact you?",
+    "Napište na info@clarix.cz nebo volejte +420 606 589 032. Rádi s vámi vše nezávazně probereme.": "Email info@clarix.cz or call +420 606 589 032. We’ll be happy to discuss everything with no obligation.",
+    "Domů": "Home",
+    "Kontakt": "Contact",
+    "Ochrana osobních údajů": "Privacy policy",
+    "© 2026 CLARIXDeveloper Studio": "© 2026 CLARIX<br>Developer Studio",
+    "Q9-Dimensions s.r.o.Nerudova 209/10, 118 00 Praha 1": "Q9-Dimensions s.r.o.<br>Nerudova 209/10, 118 00 Prague 1",
+    "IČO 29648441DIČ CZ29648441": "Company ID 29648441<br>VAT CZ29648441",
+    "Městský soud v Prazespisová značka C 450097": "Municipal Court in Prague<br>file no. C 450097",
+  };
+  const META = {
+    cs: { title: 'CLARIX · Developer Studio – Prémiové digitální produkty', cur: 'Čeština',
+          mq: '<span>POHNĚTE <b>MYŠÍ</b> —</span><span>CLARIX <b>WE KNOW HOW</b> —</span>' },
+    en: { title: 'CLARIX · Developer Studio – Premium digital products', cur: 'English',
+          mq: '<span>MOVE YOUR <b>MOUSE</b> —</span><span>CLARIX <b>WE KNOW HOW</b> —</span>' },
+  };
+
+  const norm = s => s.replace(/\s+/g, ' ').trim();
+  const skip = '.mark, #ctaMq, .num__val, script, style, svg, canvas, .lang, .mlang';
+  // collect deepest elements whose Czech text has an English version
+  const items = [];
+  document.querySelectorAll('body *').forEach(el => {
+    if (el.closest(skip)) return;
+    const t = norm(el.textContent);
+    if (!(t in EN)) return;
+    if ([...el.children].some(c => norm(c.textContent) === t)) return;
+    items.push({ el, cs: el.innerHTML, en: EN[t] });
+  });
+
+  function setText(el, val) {
+    // keep icons (svg) etc.: replace only the direct text node when value is plain text
+    if (!val.includes('<') && el.querySelector('svg')) {
+      const tn = [...el.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
+      if (tn.length) { tn[0].textContent = val; tn.slice(1).forEach(n => n.textContent = ''); return; }
+    }
+    el.innerHTML = val;
+  }
+
+  function apply(lang) {
+    items.forEach(it => { if (lang === 'en') setText(it.el, it.en); else it.el.innerHTML = it.cs; });
+    const m = META[lang];
+    document.documentElement.lang = lang;
+    document.title = m.title;
+    document.getElementById('langCur').textContent = m.cur;
+    const mq = document.getElementById('ctaMq'); if (mq) mq.innerHTML = m.mq.repeat(12);
+    document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang));
+    try { localStorage.setItem('clarix-lang', lang); } catch (e) {}
+    if (window.ScrollTrigger) requestAnimationFrame(() => ScrollTrigger.refresh());
+  }
+
+  // dropdown
+  const box = document.getElementById('lang'), btn = document.getElementById('langBtn');
+  btn.addEventListener('click', e => { e.stopPropagation(); const o = box.classList.toggle('is-open'); btn.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', () => { box.classList.remove('is-open'); btn.setAttribute('aria-expanded', false); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => apply(b.dataset.lang)));
+
+  let start = new URLSearchParams(location.search).get('lang');
+  if (!start) { try { start = localStorage.getItem('clarix-lang'); } catch (e) {} }
+    apply(start === 'en' ? 'en' : 'cs');
+})();

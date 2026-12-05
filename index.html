@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="cs" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLARIX · Developer Studio – Prémiové digitální produkty</title>
+<meta name="description" content="CLARIX spojuje strategii, technologii a design. CRM a firemní systémy, weby nové generace, aplikace na míru, reklamní kampaně a lead generation.">
+<link rel="icon" href="img/clarix-logo-tmave.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav__in">
+    <a href="#top" class="nav__brand" aria-label="CLARIX – domů">
+      <img src="img/clarix-logo-tmave.png" alt="CLARIX" width="89" height="22">
+      <span class="nav__tag">Developer studio<br>we know how</span>
+    </a>
+    <div class="nav__links">
+      <a class="nav__link" href="#sluzby"><span>Služby</span><span>Služby</span></a>
+      <a class="nav__link" href="#projekty"><span>Projekty</span><span>Projekty</span></a>
+      <a class="nav__link" href="#rust"><span>Business Growth</span><span>Business Growth</span></a>
+      <a class="nav__link" href="#dna"><span>O nás</span><span>O nás</span></a>
+      <a class="btn btn--dark btn--sm" href="#kontakt" data-b>Nezávazná konzultace</a>
+      <div class="lang" id="lang">
+        <button class="nav__lang" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Jazyk / Language"><span id="langCur">Čeština</span> <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <div class="lang__menu" role="menu"><button role="menuitem" data-lang="cs">Čeština</button><button role="menuitem" data-lang="en">English</button></div>
+      </div>
+      <button class="nav__burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="#sluzby">Služby</a><a href="#projekty">Projekty</a><a href="#rust">Business Growth</a><a href="#dna">O nás</a>
+  <a class="btn btn--dark" href="#kontakt" data-b>Nezávazná konzultace</a>
+  <div class="mlang"><button data-lang="cs">CZ</button><button data-lang="en">EN</button></div>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__mark mark" aria-label="CLARIX — Studio">
+    <h1 data-split>CLARIX</h1>
+    <span class="mark__dash"></span>
+    <h2 data-split>Studio</h2>
+  </div>
+  <div class="hero__comp">
+    <div class="hero__card" id="heroCard">
+      <canvas id="heroGL"></canvas>
+      <div class="hero__top label">Technologie – strategie – výsledky</div>
+      <div class="hero__body">
+        <h3 class="hero__h"><span>Digitální produkty, které váš byznys</span>
+          <span class="rot" id="rot"><span class="is-on">akcelerují</span><span>škálují</span><span>automatizují</span></span>
+        </h3>
+        <div class="hero__ctas">
+          <a class="btn btn--light" href="#kontakt" data-b>Nezávazná konzultace</a>
+          <a class="btn btn--glass" href="#sluzby" data-b>Prozkoumat služby</a>
+        </div>
+      </div>
+      <div class="hero__badge"><b>R</b><span>Clarix<br>we know how.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRANDS ============ -->
+<section class="brands">
+  <div class="brands__head">
+    <h2 class="label rv">Naše projekty</h2>
+    <h3 class="h4 rv">Špičkové inženýrství se potkává <span class="accent">se selským rozumem</span></h3>
+  </div>
+  <div class="marquee rv">
+    <div class="marquee__track" id="brandTrack">
+      <div class="brand"><div class="brand__logo"><img src="img/europe-holding-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">EUROPE HOLDING</h4><p class="brand__desc">Podnikový CRM systém</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/extrapece-crm-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">Extrapéče</h4><p class="brand__desc">CRM pro sociální služby</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/adwaste-ai-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">AdWaste AI</h4><p class="brand__desc">Audit výdajů v Google Ads</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/lead-hunters-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">LEAD HUNTERS</h4><p class="brand__desc">B2B platforma pro leady</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/mastic-vital-crm-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">Mastic-Vital</h4><p class="brand__desc">CRM na míru</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/zubarska-klinika-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">Zubařská klinika</h4><p class="brand__desc">Interní CRM aplikace</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/clarix-web-auditor-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">CLARIX Web Auditor</h4><p class="brand__desc">Automatický audit webů</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/ppc-ai-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">PPC AI SaaS</h4><p class="brand__desc">Kontrola PPC kampaní</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/clarix-commander-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">CLARIX COMMANDER</h4><p class="brand__desc">Správce souborů pro macOS</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/creator-ai-studio-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">CREATOR AI STUDIO</h4><p class="brand__desc">Média a tvorba obsahu</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/advokato-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">ADVOKÁTO</h4><p class="brand__desc">Specializované řešení</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/whatsapp-ai-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">WHATSAPP AI</h4><p class="brand__desc">AI a automatizace</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/security-audit-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">Security Audit SaaS</h4><p class="brand__desc">Bezpečnost</p></div>
+      <div class="brand"><div class="brand__logo"><img src="img/one-route-optimizer-svetla.webp" alt="" loading="lazy"></div><h4 class="brand__name">ONE ROUTE OPTIMIZER</h4><p class="brand__desc">Logistika</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIDE CONTENT ============ -->
+<section class="side">
+  <div class="side__media rv">
+    <canvas id="sideGL"></canvas>
+    <figure class="quote">
+      <p>„Než napíšeme první řádek, chceme do hloubky poznat vaše procesy a cíle. Technologie pro nás nejsou cílem, ale nástrojem k reálnému růstu.“</p>
+      <figcaption class="quote__who"><span class="quote__av"><img src="img/clarix-logo-tmave.png" alt=""></span><span><b>Tým CLARIX</b><span>Developer Studio · Praha</span></span></figcaption>
+    </figure>
+  </div>
+  <div class="side__text">
+    <h2 class="label rv">Technologie pro byznys</h2>
+    <h3 class="rv">Řešení, která <span class="accent">šetří náklady</span> a otevírají nové prodejní kanály</h3>
+    <p class="rv">Digitalizujeme a zjednodušujeme firemní agendu. Do hloubky poznáme vaše procesy, identifikujeme problémová místa a automatizujeme denní práci. Výsledkem je maximální efektivita, úspora času a vyšší výkon.</p>
+    <a class="btn btn--dark rv" href="#proces" data-b>Jak to u nás funguje</a>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="svc" id="sluzby">
+  <div class="svc__grid">
+    <h2 class="svc__title">Naše<br>služby</h2>
+    <div>
+      <div class="svc__intro"><p>Od komplexních CRM po mobilní aplikace a výkonnostní marketing. Spojujeme strategii, technologie a design, abychom vytvářeli produkty s měřitelnými výsledky.</p></div>
+
+      <article class="svc__item">
+        <div>
+          <h3>CRM a firemní systémy</h3>
+          <ul class="svc__tags"><li>Analýza a návrh řešení</li><li>Implementace a integrace</li><li>Migrace dat</li><li>Automatizace administrativy</li><li>Uživatelská oprávnění</li><li>Školení a dlouhodobá podpora</li></ul>
+        </div>
+        <div class="svc__right"><div class="svc__icon" data-icon="0"></div><p>Infrastruktura, která šetří čas, eliminuje lidské chyby a dává managementu přehled nad každým procesem. Spojíme izolované programy do jednoho funkčního celku.</p></div>
+      </article>
+
+      <article class="svc__item">
+        <div>
+          <h3>Weby nové generace</h3>
+          <ul class="svc__tags"><li>AI-ready architektura</li><li>Technické SEO</li><li>Obsah pro AI odpovědi</li><li>Rychlost a sémantika</li><li>Moderní design a UX</li><li>Konverze</li></ul>
+        </div>
+        <div class="svc__right"><div class="svc__icon" data-icon="1"></div><p>Rychlé, srozumitelné weby, kterým rozumí vyhledávače i AI asistenti. Připravené na nová pravidla SEO a na budoucnost online vyhledávání.</p></div>
+      </article>
+
+      <article class="svc__item">
+        <div>
+          <h3>Aplikace na míru</h3>
+          <ul class="svc__tags"><li>Webové aplikace</li><li>Mobilní aplikace</li><li>E-commerce a B2B platformy</li><li>SaaS</li><li>Integrace s existujícími systémy</li><li>Škálovatelná architektura</li></ul>
+        </div>
+        <div class="svc__right"><div class="svc__icon" data-icon="2"></div><p>Webové a mobilní aplikace, které přesně plní svůj obchodní účel. Zastřešíme celý proces od zadání až po publikaci.</p></div>
+      </article>
+
+      <article class="svc__item" id="rust">
+        <div>
+          <h3>Růst a výkonnostní marketing</h3>
+          <ul class="svc__tags"><li>Business Growth</li><li>Lead generation</li><li>Google Ads</li><li>Meta Ads</li><li>Sklik</li><li>Kvalifikace leadů</li></ul>
+        </div>
+        <div class="svc__right"><div class="svc__icon" data-icon="3"></div><p>Propojíme analýzu firmy, trhu a konkurence s konkrétním plánem růstu. Z reklamního rozpočtu vytěžíme víc a předáme obchodu kontakty s kontextem.</p></div>
+      </article>
+
+      <div class="svc__ctas">
+        <a class="btn btn--light" href="#kontakt" data-b>Probrat projekt s námi</a>
+        <a class="btn btn--glass" href="https://www.clarix.cz/sluzby.html" data-b>Všechny služby</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="work" id="projekty">
+  <div class="work__head">
+    <h2 class="rv">Projekty<br>a reference</h2>
+    <p class="rv">Úspěšné projekty, skutečné výsledky. Podívejte se, jak naše technologická řešení pomáhají firmám růst, škálovat a automatizovat procesy.</p>
+  </div>
+  <div class="work__list">
+    <a class="case" href="https://www.clarix.cz/pripadove-studie.html" style="--c1:#0b2a33;--c2:#020b10">
+      <div class="case__bg" style="background:radial-gradient(120% 120% at 80% 20%,#14535f 0%,#06222a 45%,#010608 100%)"></div>
+      <img class="case__img" src="img/europe-holding-tmava.webp" alt="EUROPE HOLDING – podnikový CRM" loading="lazy">
+      <div class="case__txt"><h3>Jeden centrální CRM místo roztříštěných systémů</h3><span class="case__pill">EUROPE HOLDING</span></div>
+      <span class="case__cta label">Zobrazit projekt</span>
+    </a>
+    <a class="case" href="https://www.clarix.cz/pripadove-studie.html">
+      <div class="case__bg" style="background:radial-gradient(120% 120% at 80% 20%,#6b2a14 0%,#2a0f08 50%,#0a0402 100%)"></div>
+      <img class="case__img" src="img/adwaste-ai-tmava.webp" alt="AdWaste AI" loading="lazy">
+      <div class="case__txt"><h3>AI, která najde zbytečně utracené peníze v Google Ads</h3><span class="case__pill">AdWaste AI</span></div>
+      <span class="case__cta label">Zobrazit projekt</span>
+    </a>
+    <a class="case" href="https://www.clarix.cz/pripadove-studie.html">
+      <div class="case__bg" style="background:radial-gradient(120% 120% at 80% 20%,#1d3d8f 0%,#0a1638 50%,#03050f 100%)"></div>
+      <img class="case__img" src="img/lead-hunters-tmava.webp" alt="LEAD HUNTERS" loading="lazy">
+      <div class="case__txt"><h3>Automatizované získávání B2B leadů s AI scoringem</h3><span class="case__pill">LEAD HUNTERS</span></div>
+      <span class="case__cta label">Zobrazit projekt</span>
+    </a>
+  </div>
+  <div class="work__all"><a class="btn btn--dark" href="https://www.clarix.cz/pripadove-studie.html" data-b>Všechny projekty</a></div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="nums">
+  <div class="nums__row">
+    <div class="num"><div class="num__val" data-odo="21" data-suffix=""></div><div class="num__lbl">Realizovaných projektů</div></div>
+    <div class="num"><div class="num__val" data-odo="8" data-suffix=""></div><div class="num__lbl">Oborů a specializací</div></div>
+    <div class="num"><div class="num__val" data-odo="400" data-suffix="K"></div><div class="num__lbl">Záznamů v jednom CRM</div></div>
+  </div>
+  <p class="nums__note rv">Čísla z našeho portfolia: od CRM pro sociální služby přes AI nástroje pro marketing až po logistiku. Každý projekt navrhuje, staví a podporuje tým CLARIX.</p>
+</section>
+
+<!-- ============ CTA DUO ============ -->
+<section class="duo" id="proces">
+  <canvas id="duoGL"></canvas>
+  <p class="duo__label label">Váš další krok</p>
+  <h2 class="duo__h">we know how</h2>
+  <div class="duo__cards">
+    <div class="dcard rv">
+      <div class="dcard__ic"><i style="background:conic-gradient(from 200deg,#3d8bff,#9be2ff,#5b5bff,#3d8bff)"></i></div>
+      <h3>Postavit nový produkt</h3>
+      <p>Od první schůzky po funkční systém. Transparentní spolupráce, přesně definovaná od A do Z.</p>
+      <ul>
+        <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M5.5 9.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Discovery &amp; analýza procesů</li>
+        <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M5.5 9.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Vizuální prototyp ještě před vývojem</li>
+        <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M5.5 9.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Jasné milníky a fixní finanční rámec</li>
+        <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M5.5 9.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Rychlé iterace, žádné týdny ticha</li>
+        <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M5.5 9.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Bezpečné nasazení a zaškolení týmu</li>
+      </ul>
+      <a class="btn btn--light" href="#kontakt" data-b>Probrat nový produkt</a>
+    </div>
+    <div class="dcard rv">
+      <div class="dcard__ic"><i style="border-radius:50%;background:conic-gradient(#ff6a3d,#ffd36b,#5bd1ff,#7a5bff,#ff6a3d)"></i></div>
+      <h3>Nastartovat růst</h3>
+      <p>Strategií, realizací a řízením výkonu. Pro firmy, které chtějí více zákazníků a lepší obchodní výsledky.</p>
+      <ul>
+        <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M5.5 9.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Analýza firmy, trhu a konkurence</li>
+        <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M5.5 9.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Google Ads, Meta Ads a Sklik</li>
+        <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M5.5 9.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Lead generation a kvalifikace kontaktů</li>
+        <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M5.5 9.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Předání obchodu s kontextem</li>
+        <li><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M5.5 9.2l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Řízení podle výsledků, ne formulářů</li>
+      </ul>
+      <a class="btn btn--light" href="#kontakt" data-b>Probrat růst firmy</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOWREEL ============ -->
+<section class="reel" id="reel">
+  <div class="reel__sticky">
+    <span class="reel__hint">SCROLLUJTE DÁL</span>
+    <div class="reel__row">
+      <span class="reel__l">©2026</span>
+      <div class="reel__media" id="reelMedia">
+        <img src="img/uvod-tmava-v2.webp" alt="CLARIX – ruka s krychlí">
+        <span class="reel__play"><i><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg></i>CLARIX · we know how</span>
+      </div>
+      <span class="reel__r">CLARIX</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DNA (insights) ============ -->
+<section class="ins" id="dna">
+  <div class="ins__head">
+    <h2 class="label">Naše DNA</h2>
+    <h3 class="rv">Jak přemýšlíme</h3>
+    <a class="btn btn--dark btn--sm" href="https://www.clarix.cz/o-nas.html" data-b>Více o nás</a>
+  </div>
+  <div class="ins__grid">
+    <article class="post rv"><div class="post__img"><canvas data-art="0"></canvas></div><p class="post__meta">01 / Byznys</p><h3>Myslíme byznysově</h3><p>Nedodáváme jen kód, dodáváme řešení. Tvoříme software, který se zaplatí.</p></article>
+    <article class="post rv"><div class="post__img"><canvas data-art="1"></canvas></div><p class="post__meta">02 / Kvalita</p><h3>Technologická excelence</h3><p>Architekturu stavíme tak, aby byla bezpečná, škálovatelná a udržitelná i za několik let.</p></article>
+    <article class="post rv"><div class="post__img"><canvas data-art="2"></canvas></div><p class="post__meta">03 / Důvěra</p><h3>Absolutní transparentnost</h3><p>Upřímná komunikace, pevné termíny a jasně definované rozpočty.</p></article>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="kontakt">
+  <canvas id="dots"></canvas>
+  <div class="cta__mq" aria-hidden="true"><div id="ctaMq"></div></div>
+  <div class="cta__in">
+    <h2>Začněte svůj projekt<br>s CLARIX</h2>
+    <a class="btn btn--light" href="mailto:info@clarix.cz" data-b>Nezávazná konzultace</a>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq">
+  <div class="faq__left">
+    <h2 class="label">FAQ</h2>
+    <h3>Časté<br>otázky</h3>
+    <p>Odpovědi pro majitele a manažery, kteří hledají dlouhodobého technologického partnera pro vývoj, weby a růst.</p>
+  </div>
+  <div class="faq__list" id="faq">
+    <div class="qa"><button class="qa__q">Pro jaké projekty je CLARIX ten pravý partner?<i class="qa__pl"></i></button><div class="qa__a"><p>Pro firmy, které chtějí software, web nebo marketing postavený na míru jejich byznysu: CRM a firemní systémy, B2B a e-commerce platformy, webové a mobilní aplikace, weby nové generace a řízený růst přes reklamu a lead generation.</p></div></div>
+    <div class="qa"><button class="qa__q">Jak probíhá spolupráce?<i class="qa__pl"></i></button><div class="qa__a"><p>Ve čtyřech fázích: Discovery &amp; analýza, technologická architektura s vizuálním prototypem, harmonogram a rozpočet s jasnými milníky a nakonec realizace a nasazení včetně zaškolení vašeho týmu.</p></div></div>
+    <div class="qa"><button class="qa__q">Jak hlídáte termíny a rozpočet?<i class="qa__pl"></i></button><div class="qa__a"><p>Před vývojem připravíme detailní mapu projektu s milníky, prioritami a fixním finančním rámcem. Pracujeme v rychlých iteracích, takže máte nad produktem neustálou kontrolu a první verze dostáváte velmi brzy.</p></div></div>
+    <div class="qa"><button class="qa__q">Co znamená „web nové generace“?<i class="qa__pl"></i></button><div class="qa__a"><p>Web, kterému rozumí vyhledávače i AI asistenti: jasná struktura, strojově čitelná data, technické SEO, rychlé načtení i na mobilu a obsah psaný tak, aby z něj AI dokázala vytáhnout přímou odpověď.</p></div></div>
+    <div class="qa"><button class="qa__q">Můžu si objednat jen jednu službu?<i class="qa__pl"></i></button><div class="qa__a"><p>Ano. Jednorázová analýza, jasně vymezený projekt nebo dlouhodobá spolupráce – vždy podle cíle a předem dohodnutého rozsahu. Reklamní kampaně jsou i samostatná služba bez nutnosti objednat další projekty.</p></div></div>
+    <div class="qa"><button class="qa__q">Jak pracujete s lead generation?<i class="qa__pl"></i></button><div class="qa__a"><p>Jako s řízeným systémem: vyhodnocení byznysu, strategie a realizace kampaní, ověření kontaktu, kvalifikovaný lead a následná péče. Sledujeme, které zdroje přinášejí obchodně relevantní příležitosti.</p></div></div>
+    <div class="qa"><button class="qa__q">Pracujete i s investičními projekty?<i class="qa__pl"></i></button><div class="qa__a"><p>Ano, fundraising je naše hlavní specializace v lead generation – dluhopisové emise, fondy kvalifikovaných investorů a developerské projekty. Regulované investiční úkony a poradenství vykonává příslušně oprávněný subjekt.</p></div></div>
+    <div class="qa"><button class="qa__q">Jak vás kontaktovat?<i class="qa__pl"></i></button><div class="qa__a"><p>Napište na info@clarix.cz nebo volejte +420 606 589 032. Rádi s vámi vše nezávazně probereme.</p></div></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot__top">
+    <div class="foot__links"><a href="#top">Domů</a><a href="#sluzby">Služby</a><a href="#projekty">Projekty</a><a href="#rust">Business Growth</a><a href="#dna">O nás</a><a href="#kontakt">Kontakt</a></div>
+    <div class="foot__soc"><a href="mailto:info@clarix.cz" aria-label="E-mail">@</a><a href="tel:+420606589032" aria-label="Telefon">☎</a><a href="https://www.clarix.cz" aria-label="Web">↗</a></div>
+  </div>
+  <div class="foot__info">
+    <div>© 2026 CLARIX<br>Developer Studio</div>
+    <div>Q9-Dimensions s.r.o.<br>Nerudova 209/10, 118 00 Praha 1</div>
+    <div>IČO 29648441<br>DIČ CZ29648441</div>
+    <div>Městský soud v Praze<br>spisová značka C 450097</div>
+    <div class="foot__legal"><a href="https://www.clarix.cz/zasady-ochrany-osobnich-udaju.html">Ochrana osobních údajů</a><a href="mailto:info@clarix.cz">info@clarix.cz</a><a href="tel:+420606589032">+420 606 589 032</a></div>
+  </div>
+  <div class="foot__mark mark" aria-label="CLARIX — Studio">
+    <h2 data-split>CLARIX</h2><span class="mark__dash"></span><h2 data-split>Studio</h2>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+<script src="i18n.js"></script>
+<script type="module" src="icons.js"></script>
+</body>
+</html>
