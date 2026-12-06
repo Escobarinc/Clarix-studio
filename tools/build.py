@@ -386,8 +386,8 @@ def shell(page, title, desc, body, pal='p1'):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
-<link rel="stylesheet" href="sub.css?v=18">
+<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="sub.css?v=30">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="sub" data-pal="{pal}">
@@ -438,10 +438,10 @@ def shell(page, title, desc, body, pal='p1'):
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=18"></script>
-<script src="sub.js?v=18"></script>
-<script src="i18n-pages.js?v=18"></script>
-<script src="i18n.js?v=18"></script>
+<script src="main.js?v=30"></script>
+<script src="sub.js?v=30"></script>
+<script src="i18n-pages.js?v=30"></script>
+<script src="i18n.js?v=30"></script>
 </body>
 </html>
 '''
@@ -566,25 +566,58 @@ def projects():
 
 
 def weby():
-    d = load('weby-nove-generace')
-    main = d.find('main') or d.body
-    p = max((txt(x) for x in main.find_all('p')), key=len)
-    feats = []
-    for b in main.find_all('button'):
-        hs = b.find(['h3', 'h4', 'strong', 'b', 'span'])
-        full = txt(b)
-        if len(full) < 60: continue
-        head = txt(hs) if hs else full.split('.')[0]
-        feats.append((head, full[len(head):].strip() if full.startswith(head) else full))
-    cards = ''.join(f'<article class="card rv"><div class="card__b"><span class="kick">0{i + 1}</span><h3 class="h3x">{E(h)}</h3><p>{E(t)}</p></div></article>' for i, (h, t) in enumerate(feats))
-    a = main.find('a', string=re.compile('Chcete web')) or main.find('a')
-    body = hero('AI vyhledávání · kód · budoucnost', 'Weby nové generace', [p], [('Nezávazná konzultace', '#kontakt'), ('Projekty a reference', 'pripadove-studie.html')],
-                '<ul class="pills"><li>Build</li><li>Innovate</li><li>Go further</li></ul>', img('images/weby/ruka-tmava.webp'))
+    P = [('AI-ready architektura webu', 'Web stavíme tak, aby mu rozuměly nejen prohlížeče, ale i AI asistenti. Obsah má jasnou strukturu, strojově čitelná data a logické souvislosti.'),
+         ('Technické SEO podle nových pravidel', 'Hlídáme vše, co dnes rozhoduje o viditelnosti: rychlost načtení, čistý kód, nadpisy, odkazy a bezchybné indexování.'),
+         ('Obsah připravený pro AI odpovědi', 'Texty píšeme tak, aby z nich vyhledávače i AI dokázaly vytáhnout přímou odpověď na otázku zákazníka, a ne jen odkaz.'),
+         ('Rychlost, struktura a sémantika v kódu', 'Žádné zbytečné nadstavby. Web se načte rychle na mobilu i na starším připojení a jeho kód dává smysl i za pár let.'),
+         ('Moderní design, výkon a konverze', 'Web má hezky vypadat a zároveň přivádět poptávky. Sledujeme, kudy návštěvník prochází, a vedeme ho k akci.')]
+    pillars = ''.join(f'<li class="blist__i rv"><span class="blist__n">0{i + 1}</span><h3>{E(h)}</h3><p>{E(t)}</p></li>' for i, (h, t) in enumerate(P))
+    STEPS = [('Discovery & Analýza', 'Zmapujeme vaše byznysové procesy, datovou strukturu a definujeme problémová místa, která má nový systém vyřešit.'),
+             ('Technologická architektura', 'Navrhneme ideální strukturu, vybereme správné technologie a vyřadíme vše, co nepřináší reálnou hodnotu. Zpracujeme vizuální prototyp a ukážeme, jak bude produkt fungovat ještě před finálním vývojem.'),
+             ('Harmonogram a rozpočet', 'Připravíme detailní mapu projektu s jasnými milníky, prioritami a fixním finančním rámcem. Získáte absolutní přehled o termínech a rozpočtu. Žádná překvapení, pouze definované kroky.'),
+             ('Realizace a nasazení', 'Průběžně s vámi testujeme dílčí verze. Finální produkt bezpečně nasadíme do ostrého provozu a zaškolíme váš tým. Ohlídáme stabilitu a postaráme se o další rozvoj.')]
+    steps = ''.join(f'<article class="card rv"><div class="card__b"><span class="kick">0{i + 1}</span><h3 class="h3x">{E(h)}</h3><p>{E(t)}</p></div></article>' for i, (h, t) in enumerate(STEPS))
+    TECH = [('Výkon & Rychlost', 'Rychlost odezvy a stabilita pod zátěží jsou prioritou. Výkon produktu měříme a optimalizujeme již od prvního nasazení.'),
+            ('Škálovatelná architektura', 'Stavíme systémy s robustním základem. Vaše aplikace bude připravena růst ruku v ruce s tím, jak se bude zvětšovat váš byznys.'),
+            ('Udržitelnost řešení', 'Nepíšeme jednorázové skripty. Klademe důraz na čistou architekturu a udržitelný základ, který lze snadno rozšiřovat a spravovat roky.'),
+            ('Bezpečné nasazení', 'Od prvotního prototypu až po spuštění do produkce. Zajišťujeme plynulý přechod a nasazení bez zbytečného provozního chaosu a výpadků.')]
+    tech = ''.join(f'<article class="card rv"><div class="card__b"><h3 class="h3x">{E(h)}</h3><p>{E(t)}</p></div></article>' for h, t in TECH)
+    code = """<span class="c-k">{</span>
+  <span class="c-p">"@type"</span>: <span class="c-s">"Organization"</span>,
+  <span class="c-p">"name"</span>: <span class="c-s">"CLARIX"</span>,
+  <span class="c-p">"legalName"</span>: <span class="c-s">"Q9-Dimensions s.r.o."</span>,
+  <span class="c-p">"telephone"</span>: <span class="c-s">"+420 606 589 032"</span>,
+  <span class="c-p">"email"</span>: <span class="c-s">"info@clarix.cz"</span>,
+  <span class="c-p">"address"</span>: <span class="c-s">"Nerudova 209/10, 118 00 Praha 1"</span>,
+  <span class="c-p">"knowsAbout"</span>: [<span class="c-s">"CRM systémy"</span>, <span class="c-s">"Weby nové generace"</span>, <span class="c-s">"Aplikace na míru"</span>]
+<span class="c-k">}</span>"""
+    faq = [('Co znamená „web nové generace“?', 'Web, kterému rozumí vyhledávače i AI asistenti: jasná struktura, strojově čitelná data, technické SEO, rychlé načtení i na mobilu a obsah psaný tak, aby z něj AI dokázala vytáhnout přímou odpověď.'),
+           ('Jak probíhá spolupráce?', 'Ve čtyřech fázích: Discovery & analýza, technologická architektura s vizuálním prototypem, harmonogram a rozpočet s jasnými milníky a nakonec realizace a nasazení včetně zaškolení vašeho týmu.'),
+           ('Jak hlídáte termíny a rozpočet?', 'Před vývojem připravíme detailní mapu projektu s milníky, prioritami a fixním finančním rámcem. Pracujeme v rychlých iteracích, takže máte nad produktem neustálou kontrolu a první verze dostáváte velmi brzy.')]
+    faqh = ''.join(f'<div class="qa"><button class="qa__q">{E(q)}<i class="qa__pl"></i></button><div class="qa__a"><p>{E(a)}</p></div></div>' for q, a in faq)
+    lead = 'Navrhujeme a vyvíjíme moderní weby, ve kterých je AI a její nový způsob vyhledávání hluboce zakořeněn už v samotném kódu. Stavíme weby, které jsou rychlé, srozumitelné pro vyhledávače i AI asistenty a připravené na budoucnost online vyhledávání.'
+    body = hero('AI vyhledávání · kód · budoucnost', 'Weby nové generace', [lead], [('Nezávazná konzultace', '#kontakt'), ('Projekty a reference', 'pripadove-studie.html')],
+                '<ul class="pills"><li>Moderní design a UX</li><li>Technické SEO</li><li>Příprava na AI vyhledávání</li></ul>', img('images/weby/ruka-tmava.webp'))
     body += f'''
-<section class="sec"><div class="sec__head"><p class="label sec__k">Co je uvnitř</p><h2 class="sec__t rv">Weby pro to, co přichází.</h2><div class="sec__intro rv"><p>Kód, kterému rozumí lidé, vyhledávače i AI asistenti.</p></div></div>
-<div class="sec__body"><div class="cards cards--2">{cards}</div></div></section>
+<section class="sec"><div class="sec__head"><p class="label sec__k">01 / Co je uvnitř</p><h2 class="sec__t rv">Weby pro to, co přichází.</h2><div class="sec__intro rv"><p>Rychlé, srozumitelné a výkonné weby optimalizované pro vyhledávání i AI. Pět věcí, které stavíme do každého webu.</p></div></div>
+<div class="sec__body"><ol class="blist">{pillars}</ol></div></section>
+
+<section class="sec"><div class="sec__head"><p class="label sec__k">02 / Strojově čitelná data</p><h2 class="sec__t rv">Takhle web vidí AI asistent.</h2><div class="sec__intro rv"><p>Vedle textu pro lidi nese web i data pro stroje. Vyhledávač a AI asistent z nich přesně vyčtou, kdo jste, co nabízíte a jak vás kontaktovat.</p></div></div>
+<div class="sec__body"><div class="codep rv"><div class="codep__bar"><i></i><i></i><i></i><span>clarix.cz · strukturovaná data</span></div><pre>{code}</pre></div>
+<div class="cards cards--3 cards--sm"><article class="card rv"><div class="card__b"><span class="kick">Vyhledávač</span><p>Rozumí, o čem stránka je, a správně ji zařadí.</p></div></article><article class="card rv"><div class="card__b"><span class="kick">AI asistent</span><p>Dokáže odpovědět přímo, s vaším jménem a kontaktem.</p></div></article><article class="card rv"><div class="card__b"><span class="kick">Zákazník</span><p>Najde odpověď rychleji a dostane se k vám.</p></div></article></div></div></section>
+
+<section class="sec"><div class="sec__head"><p class="label sec__k">03 / Proces</p><h2 class="sec__t rv">Od první schůzky po spuštěný web.</h2><div class="sec__intro rv"><p>Spolupráce je transparentní a přesně definovaná od A do Z. Každá fáze má jasně stanovený cíl, časový rámec a hmatatelný výstup.</p></div></div>
+<div class="sec__body"><div class="cards cards--2">{steps}</div></div></section>
+
+<section class="sec"><div class="sec__head"><p class="label sec__k">04 / Technologie</p><h2 class="sec__t rv">Technologie jako nástroj. Ne cíl.</h2><div class="sec__intro rv"><p>Pracujeme s moderním technologickým stackem, který zaručuje stabilitu, bezpečnost a bezproblémové škálování do budoucna.</p></div></div>
+<div class="sec__body"><div class="cards cards--2">{tech}</div></div></section>
+
+<section class="sec"><div class="sec__head"><p class="label sec__k">05 / Z naší dílny</p><h2 class="sec__t rv">CLARIX Web Auditor</h2><div class="sec__intro rv"><p>Vlastní nástroj, kterým web před i po spuštění prověříme.</p></div></div>
+<div class="sec__body"><a class="feat rv" href="pripadove-studie.html"><div class="feat__img"><img src="img/clarix-web-auditor-svetla.webp" alt="CLARIX Web Auditor" loading="lazy"></div><div class="feat__t"><p>Automatický systém pro komplexní analýzu firemních webových stránek. Kontroluje technické provedení, UX, obsah, SEO, strukturu webu a další oblasti ovlivňující jeho výkon. Výsledkem je profesionální audit s prioritizovanými problémy a konkrétními doporučeními ke zlepšení.</p><span class="lnk">Všechny projekty <i>↗</i></span></div></a></div></section>
+
+<section class="faq sec--faq"><div class="faq__left"><p class="label">06 / Časté otázky</p><h3>Než začneme</h3></div><div><div class="faq__list">{faqh}</div></div></section>
 ''' + contact('Chcete web, který obstojí v nové době vyhledávání?', 'Ozvěte se nám a připravíme řešení na míru.')
-    return shell('weby-nove-generace.html', 'Weby nové generace · CLARIX', p[:155], body, 'p2')
+    return shell('weby-nove-generace.html', 'Weby nové generace · CLARIX', lead[:155], body, 'p2')
 
 
 def legal():
@@ -600,7 +633,7 @@ def legal():
         if el.name == 'li': parts.append(f'<p class="li">— {E(t)}</p>')
         elif el.name == 'p' and not el.find_parent('li'): parts.append(f'<p>{E(t)}</p>')
         elif el.name in ('h2', 'h3'): parts.append(f'<{el.name}>{E(t)}</{el.name}>')
-    body = f'<section class="ph ph--plain"><div class="ph__top"><p class="label ph__k">Právní informace</p><h1 class="ph__t ph__t--sm">{E(h1)}</h1></div></section><section class="prose">{"".join(parts)}<p class="credits">3D modely: „MacBook“ – Nicholas-3D, „iPhone 17 Pro Max“ – MajdyModels, oba ze Sketchfab pod licencí <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></section>' + contact()
+    body = f'<section class="ph ph--plain"><div class="ph__top"><p class="label ph__k">Právní informace</p><h1 class="ph__t ph__t--sm">{E(h1)}</h1></div></section><section class="prose">{"".join(parts)}</section>' + contact()
     return shell('zasady-ochrany-osobnich-udaju.html', h1 + ' · CLARIX', h1, body, 'p1')
 
 

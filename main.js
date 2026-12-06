@@ -113,12 +113,12 @@
   const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   const PALETTES = {
-    hero: { c: ['#2a3cff', '#b44dff', '#7fd4ff'], mode: 0, seed: 0 },
-    side: { c: ['#4a1cff', '#ff4fa0', '#ffb25c'], mode: 1, seed: 2 },
-    duo:  { c: ['#ff5a2a', '#3b6bff', '#7d3cff'], mode: 1, seed: 5 },
-    a0:   { c: ['#1d5bff', '#73e0ff', '#ffffff'], mode: 0, seed: 3 },
-    a1:   { c: ['#6b2cff', '#ff4fd8', '#5bd1ff'], mode: 0, seed: 7 },
-    a2:   { c: ['#00c2a8', '#2e6bff', '#c8ff8a'], mode: 1, seed: 9 },
+    hero: { c: ['#0a2cff', '#2f6bff', '#7fd4ff'], mode: 0, seed: 0 },
+    side: { c: ['#06103f', '#1d5bff', '#7fd4ff'], mode: 1, seed: 2 },
+    duo:  { c: ['#0a2cff', '#2f6bff', '#06103f'], mode: 1, seed: 5 },
+    a0:   { c: ['#0a2cff', '#2f6bff', '#bfe4ff'], mode: 0, seed: 3 },
+    a1:   { c: ['#06103f', '#2f6bff', '#7fd4ff'], mode: 0, seed: 7 },
+    a2:   { c: ['#0a2cff', '#1d5bff', '#7fd4ff'], mode: 1, seed: 9 },
   };
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - .5; mouse.ty = .5 - e.clientY / innerHeight; });

@@ -5,14 +5,8 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
   /* hero background (palette per page) */
-  const PAL = {
-    p1: { c: ['#2a3cff', '#b44dff', '#7fd4ff'], mode: 0, seed: 1 },
-    p2: { c: ['#1d5bff', '#73e0ff', '#ffffff'], mode: 0, seed: 3 },
-    p3: { c: ['#6b2cff', '#ff4fd8', '#5bd1ff'], mode: 0, seed: 7 },
-    p4: { c: ['#4a1cff', '#2f6bff', '#7fe9ff'], mode: 1, seed: 2 },
-    p5: { c: ['#00c2a8', '#2e6bff', '#8f5bff'], mode: 1, seed: 9 },
-    p6: { c: ['#ff5a2a', '#3b6bff', '#7d3cff'], mode: 1, seed: 5 },
-  };
+  const blue = (mode, seed) => ({ c: ['#0a2cff', '#2f6bff', '#7fd4ff'], mode, seed });
+  const PAL = { p1: blue(0, 1), p2: blue(0, 3), p3: blue(0, 7), p4: blue(0, 2), p5: blue(0, 9), p6: blue(0, 5) };
   const gl = $('#phGL');
   if (gl && window.clarixGL) window.clarixGL(gl, PAL[document.body.dataset.pal] || PAL.p1);
 

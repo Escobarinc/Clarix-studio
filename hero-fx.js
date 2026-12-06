@@ -265,7 +265,7 @@ addEventListener('pointermove', e => {
 
 function stop() {
   if (!cur) return;
-  if (cur.video) { cur.video.pause(); cur.video.remove(); cur = null; return; }
+  if (cur.dispose) { cur.dispose(); cur = null; return; }
   cur.renderer.setAnimationLoop(null); cur.ro.disconnect(); cur.io.disconnect();
   cur.renderer.dispose(); cur.renderer.forceContextLoss(); cur.canvas.remove(); cur = null;
 }
@@ -275,11 +275,12 @@ async function start(v) {
   base.style.visibility = v === 'A' ? '' : 'hidden';
   card.classList.remove('fx-dim');
   card.classList.toggle('fx-video', v === 'F');
+  card.classList.toggle('fx-video', v === 'F');
   if (v === 'F') {
     const video = Object.assign(document.createElement('video'), { src: 'video/ruka-kostka-loop.mp4', poster: 'video/ruka-kostka-loop.jpg', muted: true, loop: true, playsInline: true, autoplay: true });
     video.className = 'hero__video'; video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
     base.after(video); video.play().catch(() => {});
-    cur = { video }; return;
+    cur = { dispose() { video.pause(); video.remove(); } }; return;
   }
   if (v === 'A' || !BUILD[v]) return;
   const canvas = document.createElement('canvas');
