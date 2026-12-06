@@ -455,3 +455,8 @@
   .dev__canvas{position:relative;inset:auto;z-index:0;order:2;height:320px;margin:0 -20px}
   .dev__cols{order:3}
 }
+.dev__cols{grid-template-columns:repeat(2,minmax(0,250px));gap:0 32px;max-width:42%}
+.dev__txt{max-width:46%}
+@media (max-width:1100px){.dev__cols{grid-template-columns:minmax(0,260px);max-width:40%;gap:22px 0}}
+@media (max-width:767px){.dev__cols,.dev__txt{max-width:none}.dev__cols{grid-template-columns:1fr}}
+.shot .ph{min-height:0}.shot .ph__card{flex:none;min-height:480px}.shot .nav{position:absolute}

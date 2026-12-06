@@ -276,7 +276,7 @@ async function start(v) {
   card.classList.remove('fx-dim');
   card.classList.toggle('fx-video', v === 'F');
   if (v === 'F') {
-    const video = Object.assign(document.createElement('video'), { src: 'video/ruka-castice.mp4', poster: 'video/ruka-castice.jpg', muted: true, loop: true, playsInline: true, autoplay: true });
+    const video = Object.assign(document.createElement('video'), { src: 'video/ruka-kostka-loop.mp4', poster: 'video/ruka-kostka-loop.jpg', muted: true, loop: true, playsInline: true, autoplay: true });
     video.className = 'hero__video'; video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
     base.after(video); video.play().catch(() => {});
     cur = { video }; return;

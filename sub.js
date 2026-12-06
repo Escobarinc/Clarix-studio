@@ -1,5 +1,6 @@
 /* CLARIX subpages: hero shader, project filter, contact form */
 (() => {
+  if (/[?&]shot\b/.test(location.search)) document.documentElement.classList.add('shot');
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
