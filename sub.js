@@ -25,6 +25,24 @@
     $$('.sec__head').forEach(h => gsap.from(h.querySelector('.sec__k'), { opacity: 0, x: -16, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }));
   }
 
+  /* charts: animate in when visible */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .25 });
+  $$('[data-chart]').forEach(c => io.observe(c));
+
+  /* interactive budget model */
+  $$('[data-mb]').forEach(box => {
+    const D = box.dataset.mb.split(';').map(r => r.split('|').map(Number));
+    const fmt = n => n.toLocaleString('cs-CZ').replace(/\u00a0/g, ' ');
+    const set = i => {
+      $$('[data-i]', box).forEach(el => el.classList.toggle('is-on', +el.dataset.i === i));
+      const [b, o, c, cpo] = D[i];
+      const en = document.documentElement.lang === 'en', kc = n => en ? 'CZK ' + n.toLocaleString('en-US') : fmt(n) + ' Kč';
+      $('[data-mb-b]', box).textContent = kc(b * 1000); $('[data-mb-o]', box).textContent = o;
+      $('[data-mb-c]', box).textContent = kc(cpo); $('[data-mb-p]', box).textContent = kc(c);
+    };
+    box.addEventListener('click', e => { const el = e.target.closest('[data-i]'); if (el) set(+el.dataset.i); });
+  });
+
   /* project filter */
   const chips = $('#chips');
   if (chips) chips.addEventListener('click', e => {

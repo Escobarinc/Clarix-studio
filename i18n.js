@@ -2,6 +2,13 @@
    Czech is in the HTML; English is matched by each element's Czech text. */
 (() => {
   const EN = {
+    "Weby · Aplikace": "Websites · Apps",
+    "Od prvního návrhupo displej v ruce": "From the first sketch<br>to the screen in your hand",
+    "Více o webech ↗": "More about websites ↗",
+    "Více o aplikacích ↗": "More about apps ↗",
+    "Rychlé, srozumitelné a výkonné weby optimalizované pro vyhledávání i AI.": "Fast, clear, high-performing websites optimised for search and AI.",
+    "Webové a mobilní aplikace, které zjednodušují procesy a otevírají nové možnosti růstu.": "Web and mobile apps that simplify processes and open up new growth opportunities.",
+    "Ruka a kostka": "Hand and cube",
     'Lead generation': 'Lead generation',
     'Reklamní kampaně': 'Ad campaigns',
     'Weby nové generace': 'Next-gen websites',
@@ -141,6 +148,7 @@
     "IČO 29648441DIČ CZ29648441": "Company ID 29648441<br>VAT CZ29648441",
     "Městský soud v Prazespisová značka C 450097": "Municipal Court in Prague<br>file no. C 450097",
   };
+  Object.assign(EN, window.CLARIX_EN_EXTRA || {});
   const META = {
     cs: { title: 'CLARIX · Developer Studio – Prémiové digitální produkty', cur: 'Čeština',
           mq: '<span>POHNĚTE <b>MYŠÍ</b> —</span><span>CLARIX <b>WE KNOW HOW</b> —</span>' },
@@ -162,7 +170,8 @@
 
   function setText(el, val) {
     // keep icons (svg) etc.: replace only the direct text node when value is plain text
-    if (!val.includes('<') && el.querySelector('svg')) {
+    if (!val.includes('<') && el.children.length) {
+      val = val.replace(/\s*[↗→↓]\s*$/, ' ');
       const tn = [...el.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
       if (tn.length) { tn[0].textContent = val; tn.slice(1).forEach(n => n.textContent = ''); return; }
     }

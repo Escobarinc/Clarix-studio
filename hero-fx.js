@@ -14,6 +14,7 @@ const VARIANTS = {
   C: 'Skleněné C',
   D: 'Nápis CLARIX',
   E: 'Hedvábí',
+  F: 'Ruka a kostka',
 };
 
 /* ---------- shared GLSL ---------- */
@@ -264,6 +265,7 @@ addEventListener('pointermove', e => {
 
 function stop() {
   if (!cur) return;
+  if (cur.video) { cur.video.pause(); cur.video.remove(); cur = null; return; }
   cur.renderer.setAnimationLoop(null); cur.ro.disconnect(); cur.io.disconnect();
   cur.renderer.dispose(); cur.renderer.forceContextLoss(); cur.canvas.remove(); cur = null;
 }
@@ -272,6 +274,13 @@ async function start(v) {
   stop();
   base.style.visibility = v === 'A' ? '' : 'hidden';
   card.classList.remove('fx-dim');
+  card.classList.toggle('fx-video', v === 'F');
+  if (v === 'F') {
+    const video = Object.assign(document.createElement('video'), { src: 'video/ruka-castice.mp4', poster: 'video/ruka-castice.jpg', muted: true, loop: true, playsInline: true, autoplay: true });
+    video.className = 'hero__video'; video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
+    base.after(video); video.play().catch(() => {});
+    cur = { video }; return;
+  }
   if (v === 'A' || !BUILD[v]) return;
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
@@ -316,7 +325,7 @@ async function start(v) {
 { const st = document.createElement('style'); st.textContent = '.hero__card.fx-dim::after{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.45) 45%,rgba(0,0,0,0) 72%)}'; document.head.appendChild(st); }
 
 /* ---------- switcher (only with ?vyber or ?hero) ---------- */
-let pick = (qs.get('hero') || 'A').toUpperCase();
+let pick = (qs.get('hero') || 'F').toUpperCase();
 if (!VARIANTS[pick]) pick = 'A';
 start(pick);
 

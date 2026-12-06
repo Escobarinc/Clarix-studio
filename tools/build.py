@@ -2,6 +2,7 @@
 """Builds CLARIX subpages (new design) from the original clarix.cz HTML in ./cx."""
 import re, os, sys, html, subprocess, collections
 from bs4 import BeautifulSoup, NavigableString
+import charts
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cx')
 OUT = sys.argv[1]
@@ -190,6 +191,15 @@ def r_t(n, dark=False):
     return f'<span class="tx">{x}</span>'
 
 
+USED = set()
+
+
+def alltext(n):
+    if n['t'] == 'group': return '\n'.join(alltext(x) for it in n['items'] for x in it)
+    if n['t'] == 'ul': return '\n'.join(n['items'])
+    return n.get('x', '') or n.get('q', '')
+
+
 def r_nodes(nodes, depth=0):
     o, i = [], 0
     while i < len(nodes):
@@ -197,8 +207,21 @@ def r_nodes(nodes, depth=0):
         if t == 'h':
             lv = min(max(n['l'], 3), 4) if depth else n['l']
             o.append(f'<h{lv} class="h{lv}x">{E(n["x"])}</h{lv}>')
+            if n['x'] in charts.CHARTS:
+                fn, stop = charts.CHARTS[n['x']]
+                USED.add(n['x'])
+                j = i + 1
+                while j < len(nodes) and nodes[j]['t'] == 'p': o.append(f'<p>{E(nodes[j]["x"])}</p>'); j += 1
+                tag = ''
+                while j < len(nodes) and not re.search(stop, alltext(nodes[j]), re.M):
+                    if nodes[j]['t'] == 't' and re.search(r'model|Modelov|Scénář|Hypotetick|období', nodes[j]['x']) and len(nodes[j]['x']) < 40 and not tag: tag = f'<span class="verdict">{E(nodes[j]["x"])}</span>'
+                    j += 1
+                o.append(tag + fn())
+                i = j; continue
         elif t == 'p': o.append(f'<p>{E(n["x"])}</p>')
         elif t == 't': o.append(r_t(n))
+        elif t == 'ul' and len(n['items']) >= 3 and all(re.match(r'^\d+ ?% ?\S', x) for x in n['items']):
+            o.append(charts.bars([(re.sub(r'^\d+ ?% ?', '', x), int(re.match(r'\d+', x).group())) for x in n['items']]))
         elif t == 'ul': o.append('<ul class="ticks">' + ''.join(f'<li>{E(x)}</li>' for x in n['items']) + '</ul>')
         elif t == 'img': o.append(f'<figure class="fig"><img src="{n["src"]}" alt="{E(n["alt"])}" loading="lazy"></figure>')
         elif t == 'a':
@@ -363,8 +386,8 @@ def shell(page, title, desc, body, pal='p1'):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="sub.css?v=4">
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="sub.css?v=18">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="sub" data-pal="{pal}">
@@ -415,9 +438,10 @@ def shell(page, title, desc, body, pal='p1'):
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=4"></script>
-<script src="sub.js?v=4"></script>
-<script src="i18n.js?v=4"></script>
+<script src="main.js?v=18"></script>
+<script src="sub.js?v=18"></script>
+<script src="i18n-pages.js?v=18"></script>
+<script src="i18n.js?v=18"></script>
 </body>
 </html>
 '''
@@ -576,7 +600,7 @@ def legal():
         if el.name == 'li': parts.append(f'<p class="li">— {E(t)}</p>')
         elif el.name == 'p' and not el.find_parent('li'): parts.append(f'<p>{E(t)}</p>')
         elif el.name in ('h2', 'h3'): parts.append(f'<{el.name}>{E(t)}</{el.name}>')
-    body = f'<section class="ph ph--plain"><div class="ph__top"><p class="label ph__k">Právní informace</p><h1 class="ph__t ph__t--sm">{E(h1)}</h1></div></section><section class="prose">{"".join(parts)}</section>' + contact()
+    body = f'<section class="ph ph--plain"><div class="ph__top"><p class="label ph__k">Právní informace</p><h1 class="ph__t ph__t--sm">{E(h1)}</h1></div></section><section class="prose">{"".join(parts)}<p class="credits">3D modely: „MacBook“ – Nicholas-3D, „iPhone 17 Pro Max“ – MajdyModels, oba ze Sketchfab pod licencí <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></section>' + contact()
     return shell('zasady-ochrany-osobnich-udaju.html', h1 + ' · CLARIX', h1, body, 'p1')
 
 
@@ -595,6 +619,7 @@ for name, fn in PAGES.items():
     open(os.path.join(OUT, name + '.html'), 'w', encoding='utf-8').write(h)
     print(name, len(h))
 
+print('charts unused:', [k for k in charts.CHARTS if k not in USED])
 for rel, local in sorted(need_imgs):
     dst = os.path.join(OUT, local)
     if os.path.exists(dst): continue
