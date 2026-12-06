@@ -326,7 +326,7 @@ async function start(v) {
 { const st = document.createElement('style'); st.textContent = '.hero__card.fx-dim::after{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.45) 45%,rgba(0,0,0,0) 72%)}'; document.head.appendChild(st); }
 
 /* ---------- switcher (only with ?vyber or ?hero) ---------- */
-let pick = (qs.get('hero') || 'F').toUpperCase();
+let pick = (qs.get('hero') || 'A').toUpperCase();
 if (!VARIANTS[pick]) pick = 'A';
 start(pick);
 

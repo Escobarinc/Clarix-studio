@@ -534,3 +534,40 @@
   .fmt i{height:110px}
   .xbox--stat{flex-direction:column;align-items:flex-start;gap:14px}
 }
+
+/* ---------- ALL IN ONE / CRM modules ---------- */
+.mods{border-top:1px solid #000}
+.mods__g{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin:46px 0 14px}
+.mods__g:first-child{margin-top:0}
+.mod{border-bottom:1px solid var(--line)}
+.mod summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.1fr) 28px;gap:24px;align-items:baseline;padding:26px 0 28px}
+.mod summary::-webkit-details-marker{display:none}
+.mod__n{font-family:var(--mono);font-size:12px;opacity:.5}
+.mod__h{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mod__t{font-size:clamp(20px,1.8vw,28px);font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.mod__s{font-size:15px;line-height:1.5;color:#3a3a3a}
+.mod__x{position:relative;width:18px;height:18px;align-self:center}
+.mod__x::before,.mod__x::after{content:"";position:absolute;left:0;top:50%;width:18px;height:1.5px;background:#000;transition:transform .45s var(--ease-out)}
+.mod__x::after{transform:rotate(90deg)}
+.mod[open] .mod__x::after{transform:rotate(0)}
+.mod summary:hover .mod__t{color:#2764EE}
+.mod__b{padding:0 0 30px 94px}
+.mod__need{font-size:13.5px;margin-bottom:14px;color:#555}
+.mod__need span{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.mod__ul{list-style:none;columns:2;column-gap:40px}
+.mod__ul li{break-inside:avoid;position:relative;padding:9px 0 9px 18px;font-size:14.5px;line-height:1.5;color:#2a2a2a}
+.mod__ul li::before{content:"";position:absolute;left:0;top:17px;width:6px;height:6px;border-radius:50%;background:#2764EE}
+.mod__ul--all{columns:1;border-top:1px solid #000}
+.mod__ul--all li{padding:18px 0 18px 22px;border-bottom:1px solid var(--line);font-size:17px}
+.mod__ul--all li::before{top:27px}
+.soon{display:inline-block;margin-right:8px;padding:3px 8px;border:1px solid currentColor;border-radius:99px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#2764EE;vertical-align:2px}
+.blist--2 .blist__i{grid-template-columns:70px minmax(0,1fr)}
+.blist__wide{font-size:clamp(19px,1.6vw,24px)!important;line-height:1.35!important;color:#000!important;letter-spacing:-.02em}
+.flowl--loop{grid-auto-columns:1fr}
+@media (max-width:767px){
+  .mod summary{grid-template-columns:34px minmax(0,1fr) 20px;gap:12px}
+  .mod__s{grid-column:2;grid-row:2}
+  .mod__x{grid-column:3;grid-row:1}
+  .mod__b{padding-left:46px}
+  .mod__ul{columns:1}
+}

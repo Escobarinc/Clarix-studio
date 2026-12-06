@@ -297,8 +297,7 @@
   reelTl
     .to(mediaEl, { width: () => innerWidth, height: () => innerHeight, borderRadius: 0, ease: 'power2.inOut', duration: 1 })
     .to('.reel__hint', { opacity: 0, duration: .2 }, 0)
-    .to('.reel__play', { opacity: 1, duration: .2 }, .75)
-    .to(mediaEl.querySelector('img,video'), { scale: 1.08, duration: .3 }, .7); }
+    .to('.reel__play', { opacity: 1, duration: .2 }, .75); }
 
   /* Footer mark */
   gsap.from('.foot__mark .ch', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: '.foot__mark', start: 'top 95%' } });

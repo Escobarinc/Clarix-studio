@@ -3,13 +3,13 @@
 import re, os, sys, html, subprocess, collections
 from bs4 import BeautifulSoup, NavigableString
 import charts, json
-import sluzby_page
+import sluzby_page, crm_page
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cx')
 OUT = sys.argv[1]
 E = html.escape
 
-NAV = [('sluzby.html', 'Služby'), ('business-growth.html', 'Business Growth'), ('lead-generation.html', 'Lead generation'),
+NAV = [('sluzby.html', 'Služby'), ('all-in-one.html', 'All in one'), ('business-growth.html', 'Business Growth'), ('lead-generation.html', 'Lead generation'),
        ('reklamni-kampane.html', 'Reklamní kampaně'), ('weby-nove-generace.html', 'Weby nové generace'),
        ('pripadove-studie.html', 'Projekty a reference'), ('o-nas.html', 'O nás')]
 
@@ -387,8 +387,8 @@ def shell(page, title, desc, body, pal='p1'):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=31">
-<link rel="stylesheet" href="sub.css?v=31">
+<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="sub.css?v=36">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="sub" data-pal="{pal}">
@@ -439,11 +439,11 @@ def shell(page, title, desc, body, pal='p1'):
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=31"></script>
-<script src="sub.js?v=31"></script>
-<script src="i18n-pages.js?v=31"></script>
-<script src="i18n-sluzby.js?v=31"></script>
-<script src="i18n.js?v=31"></script>
+<script src="main.js?v=36"></script>
+<script src="sub.js?v=36"></script>
+<script src="i18n-pages.js?v=36"></script>
+<script src="i18n-sluzby.js?v=36"></script>
+<script src="i18n.js?v=36"></script>
 </body>
 </html>
 '''
@@ -641,6 +641,9 @@ def legal():
 
 def sluzby():
     h, en = sluzby_page.build(hero, contact, shell)
+    h2, en2 = crm_page.build(hero, contact, shell)
+    open(os.path.join(OUT, 'all-in-one.html'), 'w', encoding='utf-8').write(h2)
+    en.update(en2)
     en['Domluvte si nezávaznou konzultaci a připravíme řešení na míru.'] = 'Book a free consultation and we will prepare a tailor-made solution.'
     en['Chcete některé z práv uplatnit? Napište na info@clarix.cz. Odpovíme nejpozději do jednoho měsíce.'] = 'Want to exercise any of these rights? Write to info@clarix.cz. We will respond within one month at the latest.'
     open(os.path.join(OUT, 'i18n-sluzby.js'), 'w', encoding='utf-8').write(

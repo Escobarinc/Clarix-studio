@@ -41,7 +41,7 @@ AREAS = [
                 (('Okamžitá odpověď', 'Instant reply'), ('Automatický e-mail nebo SMS zákazníkovi hned po odeslání formuláře: poděkování a podklady.', 'An automatic e-mail or SMS to the customer right after the form is sent: a thank-you and materials.')),
                 (('Modul Kreativa', 'Creative module'), ('Úložiště a správa reklamních videí a bannerů.', 'Storage and management of ad videos and banners.')),
                 (('Studio', 'Studio'), ('Podklady pro navolávání firem. AI ohodnotí web firmy, napíše posudek a jednu větu pro obchodníka a doplní kontakty z veřejných zdrojů.', 'Call lists for reaching companies. AI rates the company website, writes an assessment and one line for the salesperson, and adds contacts from public sources.'))],
-         link=(('Lead generation podrobně', 'Lead generation in detail'), 'lead-generation.html')),
+         link=(('CLARIX CRM a řešení ALL IN ONE', 'CLARIX CRM and the ALL IN ONE solution'), 'all-in-one.html')),
     dict(id='hlas', kick=('04 / Hlasové AI', '04 / Voice AI'), dev=True,
          h=('Hlasoví AI asistenti na míru', 'Custom voice AI assistants'),
          intro=('Asistent, který česky telefonuje a kvalifikuje zájemce. Postavený na platformě ElevenLabs.', 'An assistant that makes phone calls in Czech and qualifies leads. Built on the ElevenLabs platform.'),
