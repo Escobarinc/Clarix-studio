@@ -159,9 +159,8 @@
   }
   const tickMouse = () => { mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05; requestAnimationFrame(tickMouse); };
   tickMouse();
-  glLayer($('#heroGL'), PALETTES.hero);
-  glLayer($('#sideGL'), PALETTES.side);
-  glLayer($('#duoGL'), PALETTES.duo);
+  window.clarixGL = glLayer;
+  [['#heroGL', 'hero'], ['#sideGL', 'side'], ['#duoGL', 'duo']].forEach(([q, k]) => $(q) && glLayer($(q), PALETTES[k]));
   $$('[data-art]').forEach(c => glLayer(c, PALETTES['a' + c.dataset.art]));
 
   /* ---------- Dot field (final CTA) ---------- */
@@ -219,7 +218,8 @@
   /* ======================================================
      GSAP + Lenis
      ====================================================== */
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger); gsap.config({ nullTargetWarn: false });
+  const HOME = !!$('.hero__card');
   let lenis;
   if (window.Lenis && !reduce) {
     lenis = window.lenis = new Lenis({ lerp: .1, smoothWheel: true });
@@ -242,7 +242,8 @@
   if (lenis) lenis.on('scroll', e => onScroll(e.scroll)); else addEventListener('scroll', () => onScroll(scrollY));
 
   /* Intro */
-  const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, paused: !HOME });
+  if (HOME) intro.play();
   intro
     .from('.hero__mark .ch', { yPercent: 115, duration: 1.4, stagger: .045 })
     .from('.hero__mark .mark__dash', { scaleX: 0, duration: 1.4 }, '<.2')
@@ -250,7 +251,7 @@
     .from(['.hero__top', '.hero__h', '.hero__ctas .btn', '.hero__badge'], { y: 40, opacity: 0, duration: 1.2, stagger: .08 }, '-=.9');
 
   /* Hero card subtle parallax on scroll */
-  gsap.to('.hero__card', { yPercent: 6, scale: .98, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (HOME) gsap.to('.hero__card', { yPercent: 6, scale: .98, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* Generic reveals */
   ScrollTrigger.batch('.rv', {
@@ -279,7 +280,7 @@
   });
 
   /* Odometer roll */
-  ScrollTrigger.create({
+  if ($('.nums')) ScrollTrigger.create({
     trigger: '.nums', start: 'top 75%', once: true,
     onEnter: () => $$('.odo__col').forEach((col, k) => {
       const d = +col.dataset.d;
@@ -288,19 +289,20 @@
   });
 
   /* Duo heading parallax */
-  gsap.fromTo('.duo__h', { y: 50 }, { y: -50, ease: 'none', scrollTrigger: { trigger: '.duo', start: 'top bottom', end: 'bottom top', scrub: true } });
+  if ($('.duo')) gsap.fromTo('.duo__h', { y: 50 }, { y: -50, ease: 'none', scrollTrigger: { trigger: '.duo', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* Showreel expand */
   const mediaEl = $('#reelMedia');
-  const reelTl = gsap.timeline({ scrollTrigger: { trigger: '#reel', start: 'top top', end: 'bottom bottom', scrub: .8 } });
+  if (mediaEl) { const reelTl = gsap.timeline({ scrollTrigger: { trigger: '#reel', start: 'top top', end: 'bottom bottom', scrub: .8 } });
   reelTl
     .to(mediaEl, { width: () => innerWidth, height: () => innerHeight, borderRadius: 0, ease: 'power2.inOut', duration: 1 })
     .to('.reel__hint', { opacity: 0, duration: .2 }, 0)
     .to('.reel__play', { opacity: 1, duration: .2 }, .75)
-    .to(mediaEl.querySelector('img'), { scale: 1.08, duration: .3 }, .7);
+    .to(mediaEl.querySelector('img'), { scale: 1.08, duration: .3 }, .7); }
 
   /* Footer mark */
   gsap.from('.foot__mark .ch', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: '.foot__mark', start: 'top 95%' } });
+  if ($('.ph__card')) gsap.to('.ph__card', { yPercent: 4, scale: .985, ease: 'none', scrollTrigger: { trigger: '.ph', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.from('.foot__mark .mark__dash', { scaleX: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.foot__mark', start: 'top 95%' } });
 
   addEventListener('load', () => ScrollTrigger.refresh());

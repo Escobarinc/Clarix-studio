@@ -1,0 +1,50 @@
+/* CLARIX subpages: hero shader, project filter, contact form */
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* hero background (palette per page) */
+  const PAL = {
+    p1: { c: ['#2a3cff', '#b44dff', '#7fd4ff'], mode: 0, seed: 1 },
+    p2: { c: ['#1d5bff', '#73e0ff', '#ffffff'], mode: 0, seed: 3 },
+    p3: { c: ['#6b2cff', '#ff4fd8', '#5bd1ff'], mode: 0, seed: 7 },
+    p4: { c: ['#4a1cff', '#2f6bff', '#7fe9ff'], mode: 1, seed: 2 },
+    p5: { c: ['#00c2a8', '#2e6bff', '#8f5bff'], mode: 1, seed: 9 },
+    p6: { c: ['#ff5a2a', '#3b6bff', '#7d3cff'], mode: 1, seed: 5 },
+  };
+  const gl = $('#phGL');
+  if (gl && window.clarixGL) window.clarixGL(gl, PAL[document.body.dataset.pal] || PAL.p1);
+
+  /* hero intro */
+  if (window.gsap && $('.ph')) {
+    gsap.timeline({ defaults: { ease: 'expo.out' } })
+      .from('.ph__k', { y: 20, opacity: 0, duration: 1 })
+      .from('.ph__t', { yPercent: 35, opacity: 0, duration: 1.4 }, '<.05')
+      .from('.ph__card', { clipPath: 'inset(14% 4% 0% 4% round 32px)', y: 60, duration: 1.6, ease: 'expo.inOut' }, '<.05')
+      .from(['.ph__lead', '.ph__ctas .btn', '.ph__extra'], { y: 36, opacity: 0, duration: 1.1, stagger: .08 }, '-=.9');
+    $$('.sec__head').forEach(h => gsap.from(h.querySelector('.sec__k'), { opacity: 0, x: -16, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }));
+  }
+
+  /* project filter */
+  const chips = $('#chips');
+  if (chips) chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    $$('.chip', chips).forEach(c => c.classList.toggle('is-on', c === b));
+    const f = b.dataset.f;
+    $$('.pcard').forEach(p => p.classList.toggle('is-off', f !== 'all' && p.dataset.c !== f));
+    if (window.gsap) gsap.fromTo('.pcard:not(.is-off)', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, ease: 'expo.out', stagger: .04, overwrite: true });
+    window.ScrollTrigger && ScrollTrigger.refresh();
+  });
+
+  /* contact form -> prepared e-mail */
+  const form = $('#cform');
+  if (form) form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = n => form.elements[n].value.trim();
+    let ok = true;
+    ['name', 'phone'].forEach(n => { const bad = !v(n); form.elements[n].classList.toggle('is-bad', bad); if (bad) ok = false; });
+    if (!ok) return;
+    const body = [`Jméno: ${v('name')}`, `Telefon: ${v('phone')}`, v('email') && `E-mail: ${v('email')}`, v('company') && `Firma / web: ${v('company')}`, '', v('msg'), '', `Odesláno ze stránky: ${document.title}`].filter(x => x !== false && x !== undefined).join('\n');
+    location.href = `mailto:info@clarix.cz?subject=${encodeURIComponent('Nezávazná poptávka – ' + v('name'))}&body=${encodeURIComponent(body)}`;
+  });
+})();

@@ -2,6 +2,12 @@
    Czech is in the HTML; English is matched by each element's Czech text. */
 (() => {
   const EN = {
+    'Lead generation': 'Lead generation',
+    'Reklamní kampaně': 'Ad campaigns',
+    'Weby nové generace': 'Next-gen websites',
+    'Projekty a reference': 'Projects & references',
+    'Kontakt': 'Contact',
+    'Domů': 'Home',
     "Developer studiowe know how": "Developer studio<br>we know how",
     "Služby": "Services",
     "Projekty": "Projects",
@@ -167,7 +173,7 @@
     items.forEach(it => { if (lang === 'en') setText(it.el, it.en); else it.el.innerHTML = it.cs; });
     const m = META[lang];
     document.documentElement.lang = lang;
-    document.title = m.title;
+    if (document.querySelector('.hero__card')) document.title = m.title;
     document.getElementById('langCur').textContent = m.cur;
     const mq = document.getElementById('ctaMq'); if (mq) mq.innerHTML = m.mq.repeat(12);
     document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('is-on', b.dataset.lang === lang));
