@@ -2,7 +2,8 @@
 """Builds CLARIX subpages (new design) from the original clarix.cz HTML in ./cx."""
 import re, os, sys, html, subprocess, collections
 from bs4 import BeautifulSoup, NavigableString
-import charts
+import charts, json
+import sluzby_page
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cx')
 OUT = sys.argv[1]
@@ -386,8 +387,8 @@ def shell(page, title, desc, body, pal='p1'):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=30">
-<link rel="stylesheet" href="sub.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="sub.css?v=31">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="sub" data-pal="{pal}">
@@ -438,10 +439,11 @@ def shell(page, title, desc, body, pal='p1'):
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=30"></script>
-<script src="sub.js?v=30"></script>
-<script src="i18n-pages.js?v=30"></script>
-<script src="i18n.js?v=30"></script>
+<script src="main.js?v=31"></script>
+<script src="sub.js?v=31"></script>
+<script src="i18n-pages.js?v=31"></script>
+<script src="i18n-sluzby.js?v=31"></script>
+<script src="i18n.js?v=31"></script>
 </body>
 </html>
 '''
@@ -616,7 +618,7 @@ def weby():
 <div class="sec__body"><a class="feat rv" href="pripadove-studie.html"><div class="feat__img"><img src="img/clarix-web-auditor-svetla.webp" alt="CLARIX Web Auditor" loading="lazy"></div><div class="feat__t"><p>Automatický systém pro komplexní analýzu firemních webových stránek. Kontroluje technické provedení, UX, obsah, SEO, strukturu webu a další oblasti ovlivňující jeho výkon. Výsledkem je profesionální audit s prioritizovanými problémy a konkrétními doporučeními ke zlepšení.</p><span class="lnk">Všechny projekty <i>↗</i></span></div></a></div></section>
 
 <section class="faq sec--faq"><div class="faq__left"><p class="label">06 / Časté otázky</p><h3>Než začneme</h3></div><div><div class="faq__list">{faqh}</div></div></section>
-''' + contact('Chcete web, který obstojí v nové době vyhledávání?', 'Ozvěte se nám a připravíme řešení na míru.')
+''' + contact('Chcete web, který obstojí v nové době vyhledávání?', 'Domluvte si nezávaznou konzultaci a připravíme řešení na míru.')
     return shell('weby-nove-generace.html', 'Weby nové generace · CLARIX', lead[:155], body, 'p2')
 
 
@@ -628,7 +630,7 @@ def legal():
     parts = []
     for el in main.find_all(['h2', 'h3', 'p', 'li']):
         if el.find_parent('li') and el.name != 'li': continue
-        t = txt(el)
+        t = txt(el).replace('Ozveme se nejpozději', 'Odpovíme nejpozději')
         if not t: continue
         if el.name == 'li': parts.append(f'<p class="li">— {E(t)}</p>')
         elif el.name == 'p' and not el.find_parent('li'): parts.append(f'<p>{E(t)}</p>')
@@ -637,8 +639,16 @@ def legal():
     return shell('zasady-ochrany-osobnich-udaju.html', h1 + ' · CLARIX', h1, body, 'p1')
 
 
+def sluzby():
+    h, en = sluzby_page.build(hero, contact, shell)
+    en['Domluvte si nezávaznou konzultaci a připravíme řešení na míru.'] = 'Book a free consultation and we will prepare a tailor-made solution.'
+    en['Chcete některé z práv uplatnit? Napište na info@clarix.cz. Odpovíme nejpozději do jednoho měsíce.'] = 'Want to exercise any of these rights? Write to info@clarix.cz. We will respond within one month at the latest.'
+    open(os.path.join(OUT, 'i18n-sluzby.js'), 'w', encoding='utf-8').write(
+        'window.CLARIX_EN_EXTRA=Object.assign(window.CLARIX_EN_EXTRA||{},' + json.dumps(en, ensure_ascii=False) + ');\n')
+    return h
+
 PAGES = {
-    'sluzby': lambda: generic('sluzby', 'p1', None),
+    'sluzby': lambda: sluzby(),
     'business-growth': lambda: generic('business-growth', 'p4'),
     'lead-generation': lambda: generic('lead-generation', 'p5'),
     'reklamni-kampane': lambda: generic('reklamni-kampane', 'p6'),
