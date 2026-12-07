@@ -13,22 +13,26 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int k=0;k<5;k++){v+=a*n(p);p=p*2.03+7.1;a*=.5;}return v;}
 vec3 pal(float x){return .5+.5*cos(6.2831*(x+vec3(.0,.33,.67)));}
+vec3 spec(float x){return .5+.5*cos(6.2831*(x+vec3(0.,.33,.67)));}
+// one glossy silk ribbon: bright lit edge, colour runs along it, soft fall-off to one side
+vec3 ribbon(vec2 p,float ang,float amp,float fr,float sp,float ph,float off,float hue,float w){
+  float c=cos(ang),s2=sin(ang); p=mat2(c,-s2,s2,c)*p;
+  float y=off+amp*sin(p.x*fr+t*sp+ph)+amp*.35*sin(p.x*fr*2.1-t*sp*1.3+ph*2.);
+  float d=p.y-y;
+  float edge=exp(-d*d/(w*.02));
+  float body=smoothstep(-.02,.0,d)*exp(-max(d,0.)/w);
+  vec3 col=spec(hue+p.x*.28+d*.9+t*.02);
+  return col*(body*.85+edge*.9);
+}
 void main(){
  vec2 uv=gl_FragCoord.xy/r; vec2 p=(gl_FragCoord.xy-.5*r)/r.y;
- float s=t*.035;
- vec2 q=vec2(fbm(p*1.1+s),fbm(p*1.1-s+3.3));
- vec2 w=vec2(fbm(p*1.3+2.*q+vec2(1.7,9.2)+s*1.3),fbm(p*1.3+2.*q+vec2(8.3,2.8)-s));
- float f=fbm(p*1.2+2.4*w);
- // ribbons: bright thin bands along the warped field
- float band=smoothstep(.0,.55,f)*smoothstep(1.,.45,f);
- float edge=pow(1.-abs(fract(f*1.6+s*.6)-.5)*2.,6.);
- vec3 col=pal(f*1.3+w.x*.6+s*.8+.55);
- col=mix(col,vec3(.15,.45,1.),.25);            // keep a CLARIX-blue bias
- float a=band*.75+edge*.55;
- // dark centre so the glass cards stay readable, colour lives around the edges
- float vig=smoothstep(.15,.85,length((uv-.5)*vec2(1.25,1.)));
- a*=mix(.35,1.,vig);
- gl_FragColor=vec4(col*a,1.);
+ vec3 col=vec3(0.);
+ col+=ribbon(p,1.25,.18,1.6,.16,0.,.55,.02,.30);   // big left sweep: red/orange/cyan
+ col+=ribbon(p,-1.05,.20,1.4,.13,2.1,.62,.55,.34); // right sweep: blue/pink
+ col+=ribbon(p,.10,.10,2.0,.20,4.0,.42,.80,.22);   // top arc
+ col=col/(1.+col*.55);                              // soft highlight roll-off
+ col+=(h(gl_FragCoord.xy+fract(t))-.5)/160.;
+ gl_FragColor=vec4(col,1.);
 }`;
   const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const pr = gl.createProgram();

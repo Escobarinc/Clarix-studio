@@ -611,3 +611,65 @@ ul{list-style:none}
 .rw__ph i{position:absolute;top:13px;left:50%;width:34%;height:14px;transform:translateX(-50%);background:#050506;border-radius:0 0 10px 10px}
 @media (max-width:767px){.rw__plane{width:900px;gap:20px}.rw__col{gap:20px}.rw__ph{border-radius:18px;padding:5px}.rw__ph img{border-radius:14px}.rw__ph i{top:9px;height:9px}}
 @media (prefers-reduced-motion:reduce){.rw__col{animation:none}}
+
+/* hero: lighter text shade so the glow shows */
+.hero__card::after{background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 55%)}
+
+/* Showreel phones: iPhone Pro style with Dynamic Island, whole screenshot visible (no side crop) */
+.rw__plane{width:1500px;gap:30px}
+.rw__col{gap:30px}
+.rw__ph{aspect-ratio:9/17;border-radius:44px;padding:5px;background:#0b0b0d;overflow:hidden;
+  box-shadow:0 0 0 1.5px #6b6d73,0 0 0 3px #1c1d20,inset 0 0 0 1px #2c2d31,0 30px 50px -20px #000d}
+.rw__ph b{position:absolute;inset:5px;border-radius:39px;background-size:cover;background-position:center;filter:blur(18px) saturate(1.2);opacity:.9;transform:scale(1.1)}
+.rw__ph img{position:relative;object-fit:contain;object-position:50% 55%;border-radius:39px;background:transparent}
+.rw__ph i{z-index:2;top:13px;width:30%;height:22px;border-radius:999px;background:#000;box-shadow:inset 0 0 0 1px #111}
+.rw__ph i::after{content:"";position:absolute;right:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a4a6a,#05070c 70%)}
+@media (max-width:767px){.rw__plane{width:900px;gap:18px}.rw__col{gap:18px}.rw__ph{border-radius:26px;padding:3px}.rw__ph b{inset:3px;border-radius:23px}.rw__ph img{border-radius:23px}.rw__ph i{top:7px;height:12px}.rw__ph i::after{width:5px;height:5px;margin-top:-2.5px;right:5px}}
+.rw__ph b{display:none}
+.rw__ph img{background:#fff;object-position:50% 60%}
+.rw__ph{aspect-ratio:9/16.5}
+.rw__ph img{object-fit:cover;object-position:50% 0;background:#fff}
+
+/* Services stack like wdf.agency: each panel sticks, the next one slides over it */
+.svc__item{top:10vh;min-height:62vh;align-content:start;border-bottom:0;border-top:1px dashed #3a3a3a;
+  padding:56px 0 64px;will-change:transform}
+.svc__item:last-of-type{min-height:0}
+@media (max-width:991px){.svc__item{position:relative;top:auto;min-height:0}}
+
+/* Duo cards: rainbow outline, slowly rotating */
+@property --da{syntax:"<angle>";initial-value:0deg;inherits:false}
+.dcard{position:relative}
+.dcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--da),#ff3d6e,#ffb03a,#f5ff5a,#3dffa8,#3ad8ff,#5b6bff,#b45bff,#ff3d6e);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  opacity:.85;animation:duoRim 10s linear infinite}
+.dcard:nth-child(2)::before{animation-delay:-5s}
+.dcard::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:conic-gradient(from var(--da),#ff3d6e,#ffb03a,#3dffa8,#3ad8ff,#b45bff,#ff3d6e);
+  filter:blur(18px);opacity:.28;animation:duoRim 10s linear infinite}
+.dcard:nth-child(2)::after{animation-delay:-5s}
+@keyframes duoRim{to{--da:360deg}}
+@media (prefers-reduced-motion:reduce){.dcard::before,.dcard::after{animation:none}}
+.dcard::after{display:none}
+.dcard::before{opacity:1;padding:1.5px}
+
+/* Duo: canvas at the back, big heading above it, cards overlap the heading's foot (wdf.agency look) */
+.duo canvas{z-index:0}
+.duo__label{position:relative;z-index:2}
+.duo__h{z-index:2;font-size:clamp(72px,10vw,150px);letter-spacing:-.04em;line-height:.95}
+.duo__cards{z-index:3;margin-top:-.32em;font-size:clamp(72px,10vw,150px)}
+.duo__cards>*{font-size:16px}
+.dcard{background:linear-gradient(#00000070 40%,#292929a0)}
+.duo__cards{margin-top:-.14em}
+/* Duo card rim: full rainbow visible along every edge, flowing */
+.dcard::before{animation:duoRimFlow 8s linear infinite;
+  background:linear-gradient(160deg,#ff3d6e,#ffb03a,#f5ff5a,#3dffa8,#3ad8ff,#5b6bff,#b45bff,#ff3d6e,#ffb03a,#f5ff5a,#3dffa8,#3ad8ff,#5b6bff,#b45bff,#ff3d6e) 0 0/100% 200%}
+.dcard:nth-child(2)::before{animation-delay:-4s}
+@keyframes duoRimFlow{to{background-position:0 -200%}}
+.dcard::before{padding:2px}
+/* Duo cards: no rainbow rim (back to plain glass) */
+.dcard::before,.dcard::after{display:none}
+/* Service pills: full rainbow outline, slowly rotating */
+.svc__tags li{background:linear-gradient(var(--pb),var(--pb)) padding-box,
+  conic-gradient(from var(--pa),#ff3d6e,#ffb03a,#f5ff5a,#3dffa8,#3ad8ff,#5b6bff,#b45bff,#ff3d6e) border-box}

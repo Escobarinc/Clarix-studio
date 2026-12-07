@@ -260,14 +260,15 @@
   });
 
   /* Big titles: line rise */
-  $$('.svc__title, .work__head h2, .faq__left h3, .duo__h').forEach(el => {
+  $$('.svc__title, .work__head h2, .faq__left h3').forEach(el => {
     gsap.from(el, { yPercent: 30, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
   });
 
   /* Services: icons scale as they stack */
   $$('.svc__item').forEach((it, i, all) => {
     if (i === all.length - 1) return;
-    gsap.to(it.children, { opacity: .15, filter: 'blur(4px)', ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top 75%', end: 'top 25%', scrub: true } });
+    /* wdf.agency style: the next panel simply slides over this one; this one only settles back a touch */
+    gsap.to(it, { scale: .97, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top 85%', end: 'top 15%', scrub: true } });
   });
 
   /* Case cards: same scroll motion as wdf.agency ("Work list - Item scroll", in view +30% .. -50%):
