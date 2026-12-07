@@ -61,3 +61,13 @@
     location.href = `mailto:info@clarix.cz?subject=${encodeURIComponent('Nezávazná poptávka – ' + v('name'))}&body=${encodeURIComponent(body)}`;
   });
 })();
+
+/* hero studio photo ends above the row of steps/facts (so the line and labels never cross the devices) */
+(() => {
+  document.querySelectorAll('.ph__card').forEach(card => {
+    const img = card.querySelector('.ph__img--wide'), ex = card.querySelector('.ph__extra');
+    if (!img || !ex) return;
+    const set = () => card.style.setProperty('--phx', (ex.getBoundingClientRect().top - card.getBoundingClientRect().top) + 'px');
+    new ResizeObserver(set).observe(card); set();
+  });
+})();

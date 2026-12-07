@@ -121,6 +121,7 @@
     "AI, která najde zbytečně utracené peníze v Google Ads": "AI that finds wasted money in Google Ads",
     "Automatizované získávání B2B leadů s AI scoringem": "Automated B2B lead generation with AI scoring",
     "Všechny projekty": "All projects",
+    "Další projekty": "More projects",
     "Realizovaných projektů": "Delivered projects",
     "Oborů a specializací": "Industries & specialisations",
     "Záznamů v jednom CRM": "Records in a single CRM",
@@ -174,8 +175,48 @@
     "Ano, fundraising je naše hlavní specializace v lead generation – dluhopisové emise, fondy kvalifikovaných investorů a developerské projekty. Regulované investiční úkony a poradenství vykonává příslušně oprávněný subjekt.": "Yes, fundraising is our main lead-generation specialisation – bond issues, qualified investor funds and development projects. Regulated investment activities and advice are carried out by a duly authorised entity.",
     "Jak vás kontaktovat?": "How can I contact you?",
     "Napište na info@clarix.cz nebo volejte +420 606 589 032. Rádi s vámi vše nezávazně probereme.": "Email info@clarix.cz or call +420 606 589 032. We’ll be happy to discuss everything with no obligation.",
+    "Přehled služeb": "All services",
+    "Vývoj na míru · CRM · výkonnostní marketing": "Custom development · CRM · performance marketing",
+    "Navrhneme a postavíme": "We design and build",
+    "CRM na míru": "custom CRMs",
+    "moderní weby": "modern websites",
+    "aplikace na míru": "custom apps",
+    "Od podnikového CRM po AI nástroj, který hledá zbytečně utracené peníze v Google Ads.": "From a company-wide CRM to an AI tool that finds wasted spend in Google Ads.",
+    "Architektura na roky dopředu": "Architecture built to last",
+    "Stavíme bezpečně a tak, aby se systém dal rozvíjet i za několik let.": "We build securely, so the system can keep growing for years.",
+    "Jasné termíny a rozpočty": "Clear deadlines and budgets",
+    "Software, který jsme navrhli a postavili: CRM, AI nástroje, aplikace i weby. Každý projekt navrhuje, staví a podporuje tým CLARIX.": "Software we designed and built: CRMs, AI tools, apps and websites. Every project is designed, built and supported by the CLARIX team.",
     "Domů": "Home",
     "Kontakt": "Contact",
+    "Od 3D konfigurátoru auta po elektronický podpis smluv.": "From a 3D car configurator to electronic contract signing.",
+    "3D konfigurátor auta přímo v prohlížeči": "A 3D car configurator right in the browser",
+    "911 – 3D web": "911 – 3D website",
+    "Web investičního projektu s kalkulačkou výnosu": "An investment project website with a return calculator",
+    "Elektronický podpis s ověřením přes SMS a PIN": "Electronic signature verified by SMS and PIN",
+    "Online tržiště s módou a doplňky": "Online marketplace for fashion and accessories",
+    "Diktování v češtině kdekoliv na Macu": "Czech dictation anywhere on your Mac",
+    "Web hudebního projektu s galerií obrazů": "Music project website with an art gallery",
+    "Přehled dluhopisových emisí a emitentů": "Overview of bond issues and issuers",
+    "Web pro řešení havárií vody": "Website for handling water damage",
+    "3D postava, kterou otáčíte myší": "A 3D character you rotate with your mouse",
+    "Průvodce investicemi do realit": "A guide to real estate investing",
+    "Platforma pro investice do českého developmentu": "Platform for investing in Czech development",
+    "Web firmy na sanaci vlhkého zdiva": "Website for a damp masonry repair company",
+    "Manažerská hra s kariérním režimem": "Management game with a career mode",
+    "Web privátního investičního klubu": "Private investment club website",
+    "Web trenéra pro muže po čtyřicítce": "Website of a coach for men over forty",
+    "Web pro přípravu na podmíněné propuštění": "Website for preparing for parole",
+    "Aplikace pro remixování hudby": "App for remixing music",
+    "Web privátního klubu pro investory": "Private investor club website",
+    "Hudební pad pro hraní po stopách": "Music pad for playing song stems",
+    "3D stavebnice japonského města": "3D builder of a Japanese city",
+    "Výuka hry na violu podle not a hmatníku": "Learn the viola from notes and the fingerboard",
+    "Diktování v češtině kdekoliv na Macu": "Czech dictation anywhere on your Mac",
+    "Weby a 3D": "Websites & 3D",
+    "911 – 3D konfigurátor": "911 – 3D configurator",
+    "Interaktivní 3D web, ve kterém si návštěvník auto otočí myší a při scrollu ho kamera objede dokola. V konfigurátoru mění lak, brzdové třmeny, kola, interiér, skla i pozadí a může zapnout noční režim, jízdu nebo zvuk motoru. Jde o ukázkový projekt CLARIX, ne o zakázku pro automobilku.": "An interactive 3D website where visitors rotate the car with the mouse and the camera circles it as they scroll. In the configurator they change the paint, brake calipers, wheels, interior, glass and background, and can switch on night mode, driving or the engine sound. This is a CLARIX showcase project, not work for a car maker.",
+    "Web pro apartmánový projekt v Jeseníkách financovaný developerskými dluhopisy. Návštěvník si v kalkulačce zvolí výši investice a hned vidí úrokovou sazbu, čtvrtletní výplaty a harmonogram. Web srozumitelně představí investiční varianty, zajištění i časté dotazy a vede k žádosti o nabídku.": "A website for an apartment project in the Jeseníky mountains financed by developer bonds. Visitors pick an amount in the calculator and instantly see the interest rate, quarterly payouts and schedule. The site clearly presents the investment options, collateral and FAQs and leads to an offer request.",
+    "Web a aplikace pro podepisování smluv na dálku. Podepisující dostane odkaz, ověří telefon SMS kódem, podepíše se prstem nebo myší a podpis potvrdí PINem. Výsledkem je podepsané PDF s auditním protokolem.": "A website and app for signing contracts remotely. The signer gets a link, verifies their phone with an SMS code, signs with a finger or mouse and confirms with a PIN. The result is a signed PDF with an audit trail.",
     "Ochrana osobních údajů": "Privacy policy",
     "© 2026 CLARIXDeveloper Studio": "© 2026 CLARIX<br>Developer Studio",
     "Q9-Dimensions s.r.o.Nerudova 209/10, 118 00 Praha 1": "Q9-Dimensions s.r.o.<br>Nerudova 209/10, 118 00 Prague 1",
@@ -191,14 +232,18 @@
   };
 
   const norm = s => s.replace(/\s+/g, ' ').trim();
+  // match keys ignoring spaces and icon symbols (line breaks, non-breaking spaces and SVG icons don't matter)
+  const SYM = /[\s\u00a0↗✓✅▶✉☎⚠️🛑]+/gu;
+  const key = s => s.replace(SYM, '');
+  for (const k of Object.keys(EN)) { const kk = key(k); if (!(kk in EN)) EN[kk] = EN[k]; }
   const skip = '.mark, #ctaMq, .num__val, script, style, svg, canvas, .lang, .mlang';
   // collect deepest elements whose Czech text has an English version
   const items = [];
   document.querySelectorAll('body *').forEach(el => {
     if (el.closest(skip)) return;
-    const t = norm(el.textContent);
-    if (!(t in EN)) return;
-    if ([...el.children].some(c => norm(c.textContent) === t)) return;
+    const t = key(el.textContent);
+    if (!t || !(t in EN)) return;
+    if ([...el.children].some(c => key(c.textContent) === t)) return;
     items.push({ el, cs: el.innerHTML, en: EN[t] });
   });
 
@@ -206,6 +251,8 @@
     // keep icons (svg) etc.: replace only the direct text node when value is plain text
     if (!val.includes('<') && el.children.length) {
       val = val.replace(/\s*[↗→↓]\s*$/, ' ');
+      const v2 = val.replace(/[✓✅▶✉☎]\uFE0F?\s*/gu, '');
+      if (v2 !== val) val = v2.trim() + ' ';
       const tn = [...el.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
       if (tn.length) { tn[0].textContent = val; tn.slice(1).forEach(n => n.textContent = ''); return; }
     }
