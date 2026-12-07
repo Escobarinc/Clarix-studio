@@ -41,7 +41,7 @@ export function heroTiles(canvas) {
   const COLS = 38, ROWS = 19, STEP = .72, N = COLS * ROWS;
   const mat = new THREE.MeshPhysicalMaterial({
     color: '#ffffff', metalness: .88, roughness: .24, clearcoat: 1, clearcoatRoughness: .08,
-  });
+    iridescence: .7, iridescenceIOR: 1.8, iridescenceThicknessRange: [220, 620] });
   mat.onBeforeCompile = sh => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLy;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLy = position.y;');
@@ -51,7 +51,7 @@ export function heroTiles(canvas) {
       // coloured tiles glow from within (picked up by bloom)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance += max(vColor.rgb - vec3(.07,.08,.13), 0.) * .7 * smoothstep(-.17, .17, vLy);\n#endif');
   };
-  const tiles = new THREE.InstancedMesh(new RoundedBoxGeometry(.64, .34, .64, 3, .085), mat, N);
+  const tiles = new THREE.InstancedMesh(new RoundedBoxGeometry(.64, .34, .64, 5, .085), mat, N);
   const bx = new Float32Array(N), bz = new Float32Array(N), cur = new Float32Array(N);
   for (let i = 0, k = 0; i < COLS; i++) for (let j = 0; j < ROWS; j++, k++) { bx[k] = (i - COLS / 2 + .5) * STEP; bz[k] = (j - ROWS / 2 + .5) * STEP; }
   const dark = new THREE.Color('#0b0d18'), col = new THREE.Color(), tmpC = new THREE.Color(), M = new THREE.Matrix4();
@@ -84,13 +84,19 @@ export function heroTiles(canvas) {
   composer.addPass(new RenderPass(S, C));
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), .42, .65, .82));
   const grade = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, t: { value: 0 } },
+    uniforms: { tDiffuse: { value: null }, t: { value: 0 }, asp: { value: 1 } },
     vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `uniform sampler2D tDiffuse;uniform float t;varying vec2 v;
+    fragmentShader: `uniform sampler2D tDiffuse;uniform float t;uniform float asp;varying vec2 v;
       float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t)*43758.5453);}
       void main(){vec2 d=v-.5;float r2=dot(d,d);
         // faint lens fringe towards the corners + vignette + film grain
         vec3 c=vec3(texture2D(tDiffuse,v-d*r2*.012).r,texture2D(tDiffuse,v).g,texture2D(tDiffuse,v+d*r2*.012).b);
+        // cheap depth of field (tilt-shift): the far rows at the top and the very front go softly out of focus
+        float bl=smoothstep(.56,.96,v.y)*.0065+smoothstep(.14,0.,v.y)*.004;
+        if(bl>.0004){vec3 a=c;float ang=h(v*311.)*6.2831;
+          for(int i=0;i<8;i++){float fi=float(i);float rr=sqrt((fi+.5)/8.)*bl;float th=ang+fi*2.39996;
+            a+=texture2D(tDiffuse,v+vec2(cos(th)/asp,sin(th))*rr).rgb;}
+          c=a/9.;}
         c*=mix(1.,.5,smoothstep(.12,.62,r2*1.15));
         c+=(h(v*900.)-.5)*.014;
         gl_FragColor=vec4(c,1.);}` });
@@ -110,7 +116,7 @@ export function heroTiles(canvas) {
   let wide = true; const look = new THREE.Vector3();
   const fit = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    R.setSize(w, h, false); composer.setSize(w, h); C.aspect = w / h; wide = w / h > 1.1; C.updateProjectionMatrix();
+    R.setSize(w, h, false); composer.setSize(w, h); C.aspect = w / h; grade.uniforms.asp.value = w / h; wide = w / h > 1.1; C.updateProjectionMatrix();
   };
   new ResizeObserver(fit).observe(canvas); fit();
 
