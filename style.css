@@ -535,3 +535,79 @@ ul{list-style:none}
 .ar__chips{display:none}
 .ar__widget{width:400px}.ar__modal{width:340px}
 .ar__ch-4 .ar__vis{gap:20px}
+
+/* Service pills: slow, subtle colour-shifting gradient border */
+@property --pa{syntax:"<angle>";initial-value:0deg;inherits:false}
+.svc__tags li{
+  --pb:#000;
+  border:1px solid transparent;
+  background:linear-gradient(var(--pb),var(--pb)) padding-box,
+             conic-gradient(from var(--pa),#5fd4e6,#4D97FF,#8a7dff,#2764EE,#5fd4e6) border-box;
+  animation:pillHue 14s linear infinite;
+}
+.svc__tags li:nth-child(2n){animation-delay:-3.5s}
+.svc__tags li:nth-child(3n){animation-delay:-7s}
+.svc__tags li:nth-child(5n){animation-delay:-10.5s}
+.svc__tags li:hover{--pb:#0d1424;border-color:transparent}
+@keyframes pillHue{to{--pa:360deg}}
+@media (prefers-reduced-motion:reduce){.svc__tags li{animation:none}}
+
+/* Case cards sized like wdf.agency: 16:9 at half the viewport height, 8rem apart */
+.work__list{gap:8rem;perspective:none}
+.case-wrap{width:100%;display:flex;justify-content:center}
+.case{width:auto;height:50vh;aspect-ratio:16/9;max-width:100%;transform-origin:50% 50%}
+@media (max-width:991px){.work__list{gap:1.5rem}.case{width:100%;height:auto}}
+
+/* ---------- CTA duo restyled after wdf.agency "Inovujte s námi" (our texts) ---------- */
+.duo{margin:120px 0 0;border-radius:0;background:#000;padding:96px 24px 140px}
+.duo canvas{opacity:1}
+.duo__label{opacity:1;color:#fff}
+.duo__h{font-size:clamp(64px,9vw,128px);font-weight:600;letter-spacing:-.02em;line-height:1;margin:32px 0 0;position:relative;z-index:0}
+.duo__cards{grid-template-columns:repeat(2,minmax(0,536px));gap:24px;margin-top:-.4rem;position:relative;z-index:1}
+.dcard{
+  border:0;border-radius:48px;padding:48px 48px 64px;gap:0;
+  background:linear-gradient(#00000080 49%,#292929b3);
+  -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);
+  box-shadow:inset 0 5px 3px -3px #ffffff69,inset 0 4px 20px -5px #4e4e4e;
+}
+.dcard__ic{width:100px;height:100px;border-radius:20px;background:#000;border:1px solid #ffffff4a;position:relative;overflow:hidden}
+.dcard__ic i{width:54px;height:54px;border-radius:14px;filter:saturate(1.3);animation:icSpin 18s linear infinite;
+  box-shadow:inset 0 0 12px #fff8,0 0 24px #4D97FF80}
+.dcard:nth-child(2) .dcard__ic i{border-radius:50%;animation-direction:reverse}
+.dcard__ic::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 30% 20%,#ffffff30,transparent 60%);pointer-events:none}
+@keyframes icSpin{to{transform:rotate(1turn)}}
+.dcard h3{font-size:40px;margin-top:36px}
+.dcard>p{font-size:16px;color:#bdbdbd;margin-top:16px}
+.dcard ul{margin:40px 0 56px;gap:8px}
+.dcard li{font-size:16px;font-weight:500;color:#d6d6d6;padding:4px 0;align-items:center}
+.dcard li svg{width:22px;height:22px;margin:0}
+.dcard .btn{height:auto;padding:24px 28px;border-radius:18px;font-size:16px;
+  background:#f6f3ef;color:#000;box-shadow:0 16px 20px #0006,inset 0 0 7px #ffffff47}
+.dcard .btn::before,.dcard .btn::after{content:"";position:absolute;bottom:0;width:50%;height:50%;border-radius:50%;filter:blur(20px);mix-blend-mode:overlay;pointer-events:none;z-index:-1;transition:opacity .3s}
+.dcard .btn::before{left:0;background:linear-gradient(90deg,#fd3846,#ffd000)}
+.dcard .btn::after{left:50%;background:linear-gradient(78deg,#a600ff,#2bff00)}
+.dcard .btn:active{transform:translateY(2px);box-shadow:0 4px 4px #0000004d}
+@media (max-width:767px){
+  .duo{padding:72px 12px 80px}
+  .duo__cards{grid-template-columns:1fr}
+  .dcard{padding:40px 24px 32px;border-radius:32px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .dcard h3{font-size:28px}
+  .dcard__ic{width:80px;height:80px}
+}
+@media (prefers-reduced-motion:reduce){.dcard__ic i{animation:none}}
+
+/* ---------- Showreel: 3D wall of phones with our projects (wdf.agency style) ---------- */
+.reel__media.has-wall .ar{display:none}
+.reel__media.has-wall::after{background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.45))}
+.rw{position:absolute;inset:0;overflow:hidden;background:#0a0a0c;perspective:900px;perspective-origin:50% 30%}
+.rw__plane{position:absolute;left:50%;top:50%;width:1500px;display:flex;gap:34px;
+  transform:translate(-50%,-46%) rotateX(40deg);transform-style:preserve-3d;will-change:transform}
+.rw__col{flex:1;display:flex;flex-direction:column;gap:34px;animation:rwDrift var(--dur,80s) linear infinite}
+.rw__col--far{filter:blur(2.5px);opacity:.85}
+@keyframes rwDrift{to{transform:translateY(-50%)}}
+.rw__ph{position:relative;aspect-ratio:9/18.5;border-radius:26px;background:#050506;padding:7px;
+  box-shadow:0 0 0 1px #2a2a2e,inset 0 0 0 1px #3a3a40,0 30px 40px -10px #000c;flex:none}
+.rw__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:20px;display:block;background:#f4f4f4}
+.rw__ph i{position:absolute;top:13px;left:50%;width:34%;height:14px;transform:translateX(-50%);background:#050506;border-radius:0 0 10px 10px}
+@media (max-width:767px){.rw__plane{width:900px;gap:20px}.rw__col{gap:20px}.rw__ph{border-radius:18px;padding:5px}.rw__ph img{border-radius:14px}.rw__ph i{top:9px;height:9px}}
+@media (prefers-reduced-motion:reduce){.rw__col{animation:none}}

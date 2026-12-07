@@ -160,7 +160,7 @@
   const tickMouse = () => { mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05; requestAnimationFrame(tickMouse); };
   tickMouse();
   window.clarixGL = glLayer;
-  [['#heroGL', 'hero'], ['#sideGL', 'side'], ['#duoGL', 'duo']].forEach(([q, k]) => $(q) && glLayer($(q), PALETTES[k]));
+  [['#heroGL', 'hero'], ['#sideGL', 'side']].forEach(([q, k]) => $(q) && glLayer($(q), PALETTES[k]));
   $$('[data-art]').forEach(c => glLayer(c, PALETTES['a' + c.dataset.art]));
 
   /* ---------- Dot field (final CTA) ---------- */
@@ -270,13 +270,17 @@
     gsap.to(it.children, { opacity: .15, filter: 'blur(4px)', ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top 75%', end: 'top 25%', scrub: true } });
   });
 
-  /* Case cards: 3D tilt flatten on scroll */
+  /* Case cards: same scroll motion as wdf.agency ("Work list - Item scroll", in view +30% .. -50%):
+     0%: y 100vh (outCubic), rotateX 100deg, scale 1.1 -> 50%: 0 / 0deg / 1 -> 100%: scale .9 */
   $$('.case').forEach(c => {
-    gsap.fromTo(c, { rotateX: 32, scale: .82, y: 80 }, {
-      rotateX: 0, scale: 1, y: 0, ease: 'none',
-      scrollTrigger: { trigger: c, start: 'top bottom', end: 'top 30%', scrub: .6 }
-    });
-    gsap.fromTo($('.case__img', c), { yPercent: 12 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
+    const w = document.createElement('div'); w.className = 'case-wrap';
+    c.parentNode.insertBefore(w, c); w.appendChild(c);
+    gsap.set(c, { transformPerspective: innerWidth, transformOrigin: '50% 50%' });
+    gsap.timeline({ scrollTrigger: { trigger: w, start: 'top 70%', end: 'bottom 50%', scrub: .9, invalidateOnRefresh: true } })
+      .fromTo(c, { y: () => innerHeight }, { y: 0, ease: 'power3.out', duration: .5 }, 0)
+      .fromTo(c, { rotateX: 100, scale: 1.1 }, { rotateX: 0, scale: 1, ease: 'none', duration: .5 }, 0)
+      .to(c, { scale: .9, ease: 'none', duration: .5 }, .5);
+    gsap.fromTo($('.case__img', c), { yPercent: 12 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
   /* Odometer roll */
