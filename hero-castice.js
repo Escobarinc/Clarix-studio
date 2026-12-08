@@ -2,7 +2,7 @@
    Dvě sekvence:
    - 'cesta'  : prach -> zeměkoule s linkami z Prahy -> průlet -> noční město se silnicí, auty a letadlem -> věže -> řada ikon ->
                 kamion, který odjede -> časová osa
-   - 'clarix' : otáčející se zeměkoule -> Česká republika s Prahou -> weby -> aplikace -> CRM -> marketing (reklama, poptávky, růst) -> logo CLARIX
+   - 'clarix' : otáčející se zeměkoule -> weby -> aplikace -> CRM -> marketing (reklama, poptávky, růst) -> logo CLARIX
    Modul jen kreslí; nadpisy a popisky scén (s.title, s.labels) si vykresluje stránka, která je chce (úvod webu je nezobrazuje).
    Načítá se až při prvním použití. */
 import * as THREE from 'three';
@@ -225,17 +225,13 @@ export function createCastice(R, opt = {}) {
     const CAM = [[0, .95, -10.2], [0, .85, OZ]];
     return [
       { id: 'dust', hold: .5, trans: 0, turb: 0, cam: [[0, .9, 7.6], [0, .15, 0]], gen: genDust },
-      { id: 'globe', hold: 8.5, trans: 3.8, turb: 1.5, cam: [[0, .9, 7.6], [0, .15, 0]], cam2: [push.toArray(), hubW.toArray()], cam2from: .72, gen: genGlobe, title: ['CLARIX', 'Developer studio · Praha'] },
-      { id: 'cesko', ground: 1, hold: 6, trans: 2.8, turb: .9, cam: CAM, cam2: [[PRG[0], OY + PRG[1], OZ + 4.6], [PRG[0], OY + PRG[1], OZ]], cam2from: .78, title: ['Česká republika', 'Praha · Developer studio CLARIX'],
-        gen: ground([{ w: 3.2, s: .028, b: 1, f: at(czBorder, 0, OY, OZ) }, { w: 2.6, s: .02, b: .4, f: at(czFill, 0, OY, OZ) }, { w: .7, s: .016, b: .55, f: at(czLink, 0, OY, OZ) }, { w: .5, s: .03, b: 1, f: at(czTown, 0, OY, OZ) },
-          { w: .35, s: .034, b: 1, f: at(at(discPt(.1, .8), PRG[0], PRG[1], 0), 0, OY, OZ) }, { w: .7, s: .026, b: 1, f: at(tag(at(discPt(.13, 0), PRG[0], PRG[1], 0), 8, PRG[0], PRG[1], 0), 0, OY, OZ) },
-          { w: .5, s: .02, b: .6, f: linePt(-9.5, 9.5, GY, OZ) }, { w: 1.6, f: cityPt, s: .05, b: .45 }]) },
-      { id: 'web', ground: 1, hold: 5.5, trans: 2.8, turb: .8, cam: CAM, title: ['Weby nové generace', 'Navrhneme a postavíme moderní weby'], gen: ground(stage(at(webPt, 0, OY, OZ))) },
-      { id: 'apps', ground: 1, hold: 5.5, trans: 2.8, turb: .8, cam: CAM, title: ['Aplikace na míru', 'Navrhneme a postavíme aplikace na míru'],
+      { id: 'globe', hold: 3, trans: 3.8, turb: 1.5, cam: [[0, .9, 7.6], [0, .15, 0]], gen: genGlobe, title: ['CLARIX', 'Developer studio · Praha'] },
+      { id: 'web', ground: 1, hold: 3, trans: 2.8, turb: .8, cam: CAM, title: ['Weby nové generace', 'Navrhneme a postavíme moderní weby'], gen: ground(stage(at(webPt, 0, OY, OZ))) },
+      { id: 'apps', ground: 1, hold: 3, trans: 2.8, turb: .8, cam: CAM, title: ['Aplikace na míru', 'Navrhneme a postavíme aplikace na míru'],
         gen: ground([{ w: 5, s: .024, f: at(phoneC, 0, OY, OZ, .94) }, { w: 2, f: at(phoneL, -3.35, OY + .25, OZ - .8, .88, .45) }, { w: 2, f: at(tag(phoneR, 6, .07, 1.5, 0), 3.35, OY + .25, OZ - .8, .88, -.45) },
           ...ICONS.map((p, i) => ({ w: .2, s: .026, f: at(tag(icon, 6, .09, i * 1.3, 0), p[0], OY + p[1], OZ - .2, .9) })), { w: .5, s: .02, b: .6, f: linePt(-9.5, 9.5, GY, OZ) }, { w: 1.6, f: cityPt, s: .05, b: .45 }]) },
-      { id: 'crm', ground: 1, hold: 5.5, trans: 2.8, turb: .8, cam: CAM, title: ['CRM a firemní systémy', 'Navrhneme a postavíme CRM na míru'], gen: ground(stage(at(crmPt, 0, OY - .2, OZ, .92))) },
-      { id: 'mkt', ground: 1, hold: 6, trans: 2.8, turb: .8, cam: CAM, title: ['Růst a výkonnostní marketing', 'Reklama → poptávky → růst'],
+      { id: 'crm', ground: 1, hold: 3, trans: 2.8, turb: .8, cam: CAM, title: ['CRM a firemní systémy', 'Navrhneme a postavíme CRM na míru'], gen: ground(stage(at(crmPt, 0, OY - .2, OZ, .92))) },
+      { id: 'mkt', ground: 1, hold: 3, trans: 2.8, turb: .8, cam: CAM, title: ['Růst a výkonnostní marketing', 'Reklama → poptávky → růst'],
         labels: [['Reklamní kampaně', -3.35], ['Lead generation', 0], ['Business Growth', 3.35]].map(l => ({ t: l[0], cap: '', small: 1, at: up(l[1], GY - .28, OZ) })),
         gen: ground([{ w: 3, f: at(phoneAd, -3.35, OY, OZ, .95) }, { w: 3.4, s: .024, f: at(funnel, 0, OY, OZ) }, { w: 3, f: at(result, 3.35, OY, OZ) },
           { w: .22, s: .024, b: 1, f: at(tag(() => [-2.4 + Math.floor(rnd() * 12) * .16, 3.3, 0], 4, .7, -2.4, 1.92), 0, OY, OZ) },      // tečkovaná linka: reklama -> trychtýř
@@ -243,7 +239,7 @@ export function createCastice(R, opt = {}) {
           { w: .18, s: .024, b: 1, f: at(tag(() => [.34 + Math.floor(rnd() * 9) * .16, .32, 0], 4, .7, .34, 1.44), 0, OY, OZ) },        // trychtýř -> výsledky
           { w: .08, s: .022, b: 1, f: at(any([seg(1.82, .32, 1.64, .44), 1], [seg(1.82, .32, 1.64, .2), 1]), 0, OY, OZ) },
           { w: .5, s: .02, b: .6, f: linePt(-9.5, 9.5, GY, OZ) }, { w: 1.6, f: cityPt, s: .05, b: .45 }]) },
-      { id: 'logo', ground: 1, hold: 5.5, trans: 3.0, turb: 1.1, cam: [[0, .9, -9.8], [0, .9, OZ]],
+      { id: 'logo', ground: 1, hold: 3, trans: 3.0, turb: 1.1, cam: [[0, .9, -9.8], [0, .9, OZ]],
         gen: ground([{ w: 7, s: .03, b: 1, f: at(textPt('CLARIX', 8.6, '800 230px ' + FONT), 0, OY + .7, OZ) }, { w: 1.4, s: .02, b: .8, f: at(textPt('WE KNOW HOW', 4.4, '500 120px ' + FONT), 0, OY - .05, OZ) },
           { w: 1.6, f: cityPt, s: .05, b: .45 }]) },
     ];
@@ -307,7 +303,7 @@ export function createCastice(R, opt = {}) {
     fragmentShader: `uniform float k;uniform vec3 c;varying vec2 v;void main(){float y=(v.y-.5)*60.;
       float b=exp(-y*y/3.)*.8+.22*exp(-max(y,0.)/5.)*step(0.,y)+.08*exp(-max(-y,0.)/2.);b*=smoothstep(0.,.25,v.x)*smoothstep(1.,.75,v.x);
       gl_FragColor=vec4(c*b*k,1.);}` }));
-  glow.position.set(0, -1.1, -104); glow.renderOrder = -1; S.add(glow);
+  glow.position.set(0, -1.1, -104); glow.renderOrder = -1;   // modrá záře na obzoru vypnutá (nepřidává se do scény)
 
   /* ---- doplňky scén: spojnice s hlavičkou, plné kostky ---- */
   const brightMats = [], glowMats = [];

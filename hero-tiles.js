@@ -454,7 +454,7 @@ export function heroTiles(canvas) {
   /* ---- particles view: separate module, loaded and built only when it is picked for the first time ---- */
   let cast = null, castLoad = null, castPrev = 0;
   const casticeFrame = () => {
-    if (!cast) { if (!castLoad) castLoad = Promise.all([import('./hero-castice.js?v=9'), document.fonts.load('800 100px Inter').catch(() => {})]).then(([m]) => { cast = m.createCastice(R, { show: 'clarix', shift: .16 }); }); R.setRenderTarget(null); R.setClearColor('#03040a', 1); R.clear(); return; }
+    if (!cast) { if (!castLoad) castLoad = Promise.all([import('./hero-castice.js?v=11'), document.fonts.load('800 100px Inter').catch(() => {})]).then(([m]) => { cast = m.createCastice(R, { show: 'clarix', shift: .16 }); }); R.setRenderTarget(null); R.setClearColor('#03040a', 1); R.clear(); return; }
     const now = performance.now(), dt = castPrev ? (now - castPrev) / 1000 : .016; castPrev = now;
     cast.setPal(TH ? Object.keys(THEMES).find(k => THEMES[k] === TH) : '');
     cast.frame(canvas.clientWidth, canvas.clientHeight, dt, activeT ? ndc.x : 0, activeT ? ndc.y : 0);

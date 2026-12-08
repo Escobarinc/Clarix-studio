@@ -100,6 +100,10 @@ ul{list-style:none}
 .mark h1,.mark h2,.mark .mark__w{font:inherit;display:flex;overflow:hidden;padding-bottom:.04em}
 .mark .ch{display:inline-block;will-change:transform}
 .mark__dash{flex:1;height:.07em;max-width:15vw;background:currentColor;transform-origin:left center}
+/* úvod: nápis kreslený tužkou (hero-pencil.js) – do konce kreslení je skutečný text průhledný */
+.hero__mark[data-pencil]{position:relative;overflow-x:clip}
+.hero__mark[data-pencil] .mark__w{font-kerning:none}
+@media (prefers-reduced-motion:no-preference){.js .hero__mark[data-pencil]:not(.pen-done) .mark__w{color:transparent}.js .hero__mark[data-pencil]:not(.pen-done) .mark__dash{background:transparent}}
 
 /* ---------- Hero ---------- */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:60px}
