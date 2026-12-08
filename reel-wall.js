@@ -3,17 +3,17 @@
   const media = document.getElementById('reelMedia') || document.querySelector('[data-rw]');
   if (!media) return;
   const inHero = media.hasAttribute('data-rw');
-  const IMGS = ['advokato','adwaste-ai','clarix-commander','clarix-web-auditor','creator-ai-studio','europe-holding',
+  const IMGS = ['clarix-monitor','advokato','adwaste-ai','clarix-commander','clarix-web-auditor','creator-ai-studio','europe-holding',
     'extrapece-master-crm','flipora','lead-hunters','mastic-vital-crm','one-route-optimizer','ppc-ai','rapfix-studio',
     'runn','security-audit','signcall','tender','whatsapp-ai','zubarska-klinika','advokato-scanner','extrapece-crm']
     .map(n => `img/reel/${n}.jpg`);
   // Úvodní stránka (okno ©2026 · All in one): mobilní fotky našich projektů, 2 z každého – každá je ve zdi jednou
-  const NEW = ['bobina-marketplace','clarix-flow','demode-music','dluhopisovy-radar','esignature','havarix','hero-3d',
+  const NEW = ['clarix-monitor','bobina-marketplace','clarix-flow','demode-music','dluhopisovy-radar','esignature','havarix','hero-3d',
     'investicni-volba','investorska-platforma','jesenicka-vyhlidka','lukaspecenka-cz','oktagon-manager','pcc',
     'petr-blazek-fitness','porsche-911','reentry','remix-studio','select-club','splitlab','tokyo-builder','viola']
     .flatMap(n => [`img/reel-nove/${n}-1.jpg`, `img/reel-nove/${n}-2.jpg`]);
   if (!inHero) IMGS.splice(0, IMGS.length, ...NEW);
-  const COLS = 7, PER = inHero ? 4 : 6;
+  const COLS = 7, PER = inHero ? 4 : Math.ceil(IMGS.length / COLS); // každá fotka je ve zdi aspoň jednou
   const wall = document.createElement('div'); wall.className = 'rw'; wall.setAttribute('aria-hidden', 'true');
   const plane = document.createElement('div'); plane.className = 'rw__plane';
   let k = 0;
