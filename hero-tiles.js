@@ -230,15 +230,15 @@ function themeSwitch(canvas, apply) {
 
 /* camera view: 'sikmo' (angled, default) or 'zepredu' (tiles face the viewer) */
 const VKEY = 'clarix-pohled';
-const view = { mode: (() => { try { const m = new URLSearchParams(location.search).get('pohled') || localStorage.getItem(VKEY); return ['zepredu', 'holo', 'vlakna', 'klavesy', 'castice'].includes(m) ? m : 'sikmo'; } catch (e) { return 'sikmo'; } })(),
-  get front() { return this.mode !== 'sikmo'; } };
+const view = { mode: (() => { try { const m = new URLSearchParams(location.search).get('pohled') || localStorage.getItem(VKEY); return ['zepredu', 'holo', 'vlakna', 'klavesy', 'castice', 'panely', 'vzlet'].includes(m) ? m : 'sikmo'; } catch (e) { return 'sikmo'; } })(),
+  get front() { return this.mode !== 'sikmo' && this.mode !== 'vzlet'; } };
 function viewSwitch(canvas) {
   const card = canvas.parentElement; if (!card) return;
   const w = document.createElement('div'); w.className = 'hero__theme hero__view'; w.setAttribute('role', 'radiogroup');
-  const opts = [['sikmo', 'Šikmo', 'Angled'], ['zepredu', 'Zepředu', 'Front'], ['holo', 'Holo', 'Holo'], ['vlakna', 'Vlákna', 'Fibers'], ['klavesy', 'Klávesy', 'Keys'], ['castice', 'Částice', 'Particles']];
+  const opts = [['sikmo', 'Šikmo', 'Angled'], ['zepredu', 'Zepředu', 'Front'], ['holo', 'Holo', 'Holo'], ['vlakna', 'Vlákna', 'Fibers'], ['klavesy', 'Klávesy', 'Keys'], ['castice', 'Částice', 'Particles'], ['panely', 'Panely', 'Panels'], ['vzlet', 'Vzlet', 'Rise']];
   const en = () => (document.documentElement.lang || '').startsWith('en');
   const draw = () => {
-    const cur = view.mode;
+    const cur = view.mode; card.dataset.pohled = cur;
     w.setAttribute('aria-label', en() ? 'Camera view' : 'Pohled na dlaždice');
     w.innerHTML = opts.map(([k, cs, e]) => `<button type="button" role="radio" data-v="${k}" class="v-${k}${k === cur ? ' is-on' : ''}" aria-checked="${k === cur}"><i></i>${en() ? e : cs}</button>`).join('');
   };
@@ -520,13 +520,31 @@ export function heroTiles(canvas) {
     if (ema > 24 && DPR > FLOOR + .01) { setDpr(Math.max(FLOOR, DPR - .25)); lastDown = t; ema = 17; }
     else if (ema < 17.5 && DPR < CAP - .01 && t - lastDown > 8) { setDpr(Math.min(CAP, DPR + .25)); lastDown = t; }
   };
+  /* ---- panels view (GLB): separate module, loaded only when it is picked ---- */
+  let pan = null, panLoad = null, panPrev = 0;
+  /* ---- rise view (GLB panels rise out of the tile floor): lives inside the tile scene, loaded only when picked ---- */
+  let vz = null, vzLoad = null, vzOn = false;
+  const panelyFrame = () => {
+    const want = Math.min(devicePixelRatio, 2); if (DPR < want - .01) setDpr(want);     // panely: plné rozlišení (ostré texty), bez snižování kvality
+    if (!pan) { if (!panLoad) panLoad = import('./hero-panely.js?v=9').then(m => { pan = m.createPanely(R, { card: canvas.parentElement }); }); R.setRenderTarget(null); R.setClearColor('#03040a', 1); R.clear(); return; }
+    if (!panPrev) pan.intro();                                                             // znovu nálet při každém přepnutí na Panely
+    const now = performance.now(), dt = panPrev ? Math.min(.05, (now - panPrev) / 1000) : .016; panPrev = now;
+    pan.frame(canvas.clientWidth, canvas.clientHeight, dt, activeT ? ndc.x : 0, activeT ? ndc.y : 0, activeT);
+  };
   const frame = () => {
     const t = clock.getElapsedTime();
     if (view.mode !== 'castice') castPrev = 0;
+    if (view.mode !== 'panely') panPrev = 0;
+    if (view.mode === 'panely') { panelyFrame(); prev = performance.now(); return; }
     if (view.mode === 'castice') { casticeFrame(); const now = performance.now(); quality((now - prev) / 1000, t); prev = now; return; }
     if (view.mode === 'klavesy') { keysFrame(t); const now = performance.now(); quality((now - prev) / 1000, t); prev = now; return; }
     // camera: slow drift + slight parallax with the pointer
     const dtf = Math.min((performance.now() - prev) / 16.667, 4), L = k => 1 - Math.pow(1 - k, dtf);   // frame-rate independent easing
+    const isVz = view.mode === 'vzlet';
+    if (isVz && !vz && !vzLoad) vzLoad = import('./hero-vzlet.js?v=5').then(m => { vz = m.createVzlet(S, R, { bx, bz, N, card: canvas.parentElement }); });
+    if (isVz && vz && vz.ready && !vzOn) { vzOn = true; vz.start(); }
+    if (!isVz && vzOn) { vzOn = false; vz.hide(); }
+    if (vzOn) { const want = Math.min(devicePixelRatio, 1.5); if (DPR < want - .01) setDpr(want); }   // ostřejší texty na panelech (víc by podlaha s dlaždicemi nezvládla)
     const tx = activeT ? ndc.x : 0, ty = activeT ? ndc.y : 0; px += (tx - px) * L(.04); py += (ty - py) * L(.04);
     // angled view <-> front view (camera above, tiles face the viewer), smooth blend
     vk += ((view.front ? 1 : 0) - vk) * L(.05); const e = vk * vk * (3 - 2 * vk);
@@ -536,7 +554,8 @@ export function heroTiles(canvas) {
     look.set(((wide ? .6 : 0) + px * .2) * (1 - e) + px * .15 * e, .4 * (1 - e), 0); C.lookAt(look);
     const fov = 30 + 16 * e; if (Math.abs(C.fov - fov) > .01) { C.fov = fov; C.updateProjectionMatrix(); }
     C.updateMatrixWorld();
-    S.fog.near = 11 + 20 * e; S.fog.far = 22 + 30 * e; grade.uniforms.dof.value = 1 - e;
+    if (vzOn) vz.update(Math.min(.05, (performance.now() - prev) / 1000), C, look, { asp: C.aspect, mx: px, my: py, act: activeT, ndc });
+    S.fog.near = 11 + 20 * e; S.fog.far = 22 + 30 * e; grade.uniforms.dof.value = (1 - e) * (vzOn ? 1 - vz.up : 1);
     const isFib = view.mode === 'vlakna';
     const isHolo = view.mode === 'holo'; holo.visible = isHolo; tiles.visible = !isHolo && !isFib; hz.visible = !isHolo && !isFib; fibers.visible = isFib;
     if (isFib) { const U = fibMat.uniforms; fibIntro = Math.min(1, fibIntro + .012 * dtf); U.intro.value = 1 - Math.pow(1 - fibIntro, 3);
@@ -568,8 +587,9 @@ export function heroTiles(canvas) {
       let h = .1 + .13 * Math.sin(x * .55 + t * .9) * Math.cos(z * .6 - t * .7);
       h += .5 * wA * pA + .5 * wB * pB;
       h += active * (1.05 * Math.exp(-d * d / 2.4) * (.85 + .15 * pP) + .16 * Math.sin(d * 2.4 - t * 3.2) * Math.exp(-d * .42));
+      if (vzOn) h += vz.bump[k];
       cur[k] += (h - cur[k]) * Lc;
-      M.makeScale(1, 1 + cur[k] * 2.6, 1); M.setPosition(x, cur[k] * .5, z); tiles.setMatrixAt(k, M);
+      M.makeScale(1, 1 + cur[k] * 2.6, 1); M.setPosition(x, cur[k] * .5 - (vzOn ? vz.sink[k] : 0), z); tiles.setMatrixAt(k, M);
       col.copy(dark);
       paint(tmpC, (Math.atan2(z - az, x - ax) / 6.2831 + t * .05 + 1) % 1, .95, .44); col.lerp(tmpC, Math.min(1, wA * pA * .95));
       paint(tmpC, (Math.atan2(z - cz, x - cx) / 6.2831 - t * .05 + 1.5) % 1, .95, .44); col.lerp(tmpC, Math.min(1, wB * pB * .95));
@@ -579,7 +599,7 @@ export function heroTiles(canvas) {
     tiles.instanceMatrix.needsUpdate = true; tiles.instanceColor.needsUpdate = true;
     hzMat.uniforms.t.value = t; grade.uniforms.t.value = t % 10;
     composer.render();
-    const now = performance.now(); quality((now - prev) / 1000, t); prev = now;
+    const now = performance.now(); if (!vzOn) quality((now - prev) / 1000, t); prev = now;
   };
   if (location.search.includes('dbg')) canvas._dbg = { R, frame, setDpr, get dpr() { return DPR; } };   // measuring hook, only with ?dbg
   new IntersectionObserver(([e]) => { R.setAnimationLoop(e.isIntersecting && !still ? frame : null); if (still) frame(); }).observe(canvas);
